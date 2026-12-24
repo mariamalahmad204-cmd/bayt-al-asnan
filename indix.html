@@ -1,0 +1,1257 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>بيت الأسنان | BAYT AL-ASNAN — السالمية وخيطان</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;500;600;700;800&family=Cormorant+Garamond:wght@600;700&display=swap" rel="stylesheet" />
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          fontFamily: {
+            cairo: ['Cairo', 'sans-serif'],
+            seriflux: ['Cormorant Garamond', 'serif']
+          },
+          colors: {
+            ivory: { 50: '#fbfaf7', 100: '#f4f0e8', 200: '#e7dfd0' },
+            sapphire: { 950: '#0a192f', 900: '#122847', 800: '#1c3b66' },
+            champagne: { 300: '#ebd49d', 400: '#d7b56d', 500: '#b88f3b', 600: '#926d24' },
+            mintpearl: { 100: '#e7f5f1', 500: '#2d7d6f', 600: '#1f5f54' }
+          }
+        }
+      }
+    };
+  </script>
+  <style>
+    body {
+      font-family: 'Cairo', sans-serif;
+      background-color: #f4f0e8;
+      color: #0a192f;
+      overflow-x: hidden;
+    }
+    .porcelain-mesh {
+      background:
+        radial-gradient(circle at 12% 14%, rgba(215, 181, 109, 0.22), transparent 44%),
+        radial-gradient(circle at 88% 18%, rgba(45, 125, 111, 0.14), transparent 46%),
+        radial-gradient(circle at 52% 92%, rgba(18, 40, 71, 0.11), transparent 50%),
+        linear-gradient(170deg, #fbfaf7 0%, #f4f0e8 58%, #ece5d7 100%);
+    }
+    .crest-shadow {
+      box-shadow:
+        0 24px 60px -18px rgba(10, 25, 47, 0.18),
+        0 0 0 1px rgba(184, 143, 59, 0.24),
+        inset 0 1px 0 rgba(255, 255, 255, 0.9);
+    }
+    .gold-foil-btn {
+      background: linear-gradient(135deg, #0a192f 0%, #173259 58%, #0a192f 100%);
+      border: 1px solid rgba(215, 181, 109, 0.65);
+      color: #f5e4b8;
+    }
+    .gold-foil-btn:hover:not(:disabled) {
+      background: linear-gradient(135deg, #122847 0%, #926d24 140%);
+      color: #ffffff;
+    }
+    @keyframes driftSlowA {
+      0%, 100% { transform: translate3d(0, 0, 0) rotate(-5deg); }
+      50% { transform: translate3d(12px, -20px, 0) rotate(6deg); }
+    }
+    @keyframes driftSlowB {
+      0%, 100% { transform: translate3d(0, 0, 0) rotate(6deg); }
+      50% { transform: translate3d(-15px, -16px, 0) rotate(-7deg); }
+    }
+    .float-a { animation: driftSlowA 9s ease-in-out infinite; }
+    .float-b { animation: driftSlowB 11s ease-in-out infinite; }
+    @keyframes driftSlowC {
+      0%, 100% { transform: translate3d(0, 0, 0) rotate(3deg); }
+      50% { transform: translate3d(18px, -24px, 0) rotate(-8deg); }
+    }
+    @keyframes toothPulse {
+      0%, 100% { transform: translateY(-50%) scale(1); box-shadow: 0 14px 32px -8px rgba(10, 25, 47, 0.35), 0 0 0 0 rgba(215, 181, 109, 0.45); }
+      50% { transform: translateY(-50%) scale(1.06); box-shadow: 0 18px 36px -8px rgba(10, 25, 47, 0.42), 0 0 0 10px rgba(215, 181, 109, 0); }
+    }
+    @keyframes dentistWave {
+      0%, 100% { transform: rotate(0deg) translateY(0); }
+      35% { transform: rotate(-9deg) translateY(-1.5px); }
+      70% { transform: rotate(6deg) translateY(0); }
+    }
+    @keyframes cornerDentistFloat {
+      0%, 100% { transform: translateY(0) scale(1); }
+      50% { transform: translateY(-6px) scale(1.02); }
+    }
+    .float-c { animation: driftSlowC 13s ease-in-out infinite; }
+    .side-tooth-btn { animation: toothPulse 3.2s ease-in-out infinite; }
+    .dentist-wave { transform-origin: 78% 58%; animation: dentistWave 2.8s ease-in-out infinite; }
+    .corner-dentist-widget { animation: cornerDentistFloat 4.2s ease-in-out infinite; }
+    @keyframes driftSlowD {
+      0%, 100% { transform: translate3d(0, 0, 0) rotate(-10deg); }
+      50% { transform: translate3d(-14px, 18px, 0) rotate(9deg); }
+    }
+    .float-d { animation: driftSlowD 15s ease-in-out infinite; }
+    #viewGate {
+      min-height: 100dvh;
+      width: 100%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: clamp(1.25rem, 4vh, 2.5rem) 1rem;
+    }
+    @media print {
+      .no-print { display: none !important; }
+      body { background: #fff !important; color: #0a192f !important; }
+      .print-card { box-shadow: none !important; border: 1px solid #cbd5e1 !important; background: #fff !important; }
+    }
+  </style>
+</head>
+<body class="min-h-screen flex flex-col porcelain-mesh text-sapphire-950 relative">
+  <!-- Subtle Micro-Teeth, Tiny Dental Instruments & Champagne Sparkles Backdrop (No Large Teeth) -->
+  <div class="pointer-events-none fixed inset-0 overflow-hidden z-0 no-print" aria-hidden="true">
+    <!-- Micro Floating Teeth (<= 32px / w-7 to w-8) -->
+    <svg class="float-a absolute top-[7%] right-[6%] w-7 h-7 opacity-20" viewBox="0 0 64 64" fill="none">
+      <path d="M32 10C24 10 18 16 18 24C18 32 22 41 25 52C26 55 29 55 30 51L32 42L34 51C35 55 38 55 39 52C42 41 46 32 46 24C46 16 40 10 32 10Z" fill="#ffffff" stroke="#926d24" stroke-width="2"/>
+    </svg>
+    <svg class="float-c absolute top-[18%] right-[21%] w-6 h-6 opacity-16" style="animation-delay:-3s" viewBox="0 0 64 64" fill="none">
+      <path d="M32 10C24 10 18 16 18 24C18 32 22 41 25 52C26 55 29 55 30 51L32 42L34 51C35 55 38 55 39 52C42 41 46 32 46 24C46 16 40 10 32 10Z" fill="#ebd49d" stroke="#1c3b66" stroke-width="1.8"/>
+    </svg>
+    <svg class="float-d absolute top-[39%] right-[5%] w-7 h-7 opacity-18" style="animation-delay:-6s" viewBox="0 0 64 64" fill="none">
+      <path d="M32 10C24 10 18 16 18 24C18 32 22 41 25 52C26 55 29 55 30 51L32 42L34 51C35 55 38 55 39 52C42 41 46 32 46 24C46 16 40 10 32 10Z" fill="#ffffff" stroke="#d7b56d" stroke-width="1.8"/>
+    </svg>
+    <svg class="float-b absolute top-[66%] right-[14%] w-7 h-7 opacity-18" style="animation-delay:-2.2s" viewBox="0 0 64 64" fill="none">
+      <path d="M32 10C24 10 18 16 18 24C18 32 22 41 25 52C26 55 29 55 30 51L32 42L34 51C35 55 38 55 39 52C42 41 46 32 46 24C46 16 40 10 32 10Z" fill="#e7f5f1" stroke="#926d24" stroke-width="1.8"/>
+    </svg>
+    <svg class="float-a absolute top-[85%] right-[24%] w-6 h-6 opacity-16" style="animation-delay:-5.2s" viewBox="0 0 64 64" fill="none">
+      <path d="M32 10C24 10 18 16 18 24C18 32 22 41 25 52C26 55 29 55 30 51L32 42L34 51C35 55 38 55 39 52C42 41 46 32 46 24C46 16 40 10 32 10Z" fill="#ebd49d" stroke="#1c3b66" stroke-width="1.6"/>
+    </svg>
+    <svg class="float-b absolute top-[12%] left-[22%] w-7 h-7 opacity-18" style="animation-delay:-2.8s" viewBox="0 0 64 64" fill="none">
+      <path d="M32 10C24 10 18 16 18 24C18 32 22 41 25 52C26 55 29 55 30 51L32 42L34 51C35 55 38 55 39 52C42 41 46 32 46 24C46 16 40 10 32 10Z" fill="#ffffff" stroke="#926d24" stroke-width="1.8"/>
+    </svg>
+    <svg class="float-c absolute top-[34%] left-[28%] w-6 h-6 opacity-15" style="animation-delay:-4.5s" viewBox="0 0 64 64" fill="none">
+      <path d="M32 10C24 10 18 16 18 24C18 32 22 41 25 52C26 55 29 55 30 51L32 42L34 51C35 55 38 55 39 52C42 41 46 32 46 24C46 16 40 10 32 10Z" fill="#e7f5f1" stroke="#1c3b66" stroke-width="1.6"/>
+    </svg>
+    <svg class="float-d absolute top-[58%] left-[19%] w-7 h-7 opacity-18" style="animation-delay:-7.4s" viewBox="0 0 64 64" fill="none">
+      <path d="M32 10C24 10 18 16 18 24C18 32 22 41 25 52C26 55 29 55 30 51L32 42L34 51C35 55 38 55 39 52C42 41 46 32 46 24C46 16 40 10 32 10Z" fill="#ebd49d" stroke="#926d24" stroke-width="1.8"/>
+    </svg>
+    <svg class="float-a absolute top-[82%] left-[34%] w-6 h-6 opacity-16" style="animation-delay:-1.4s" viewBox="0 0 64 64" fill="none">
+      <path d="M32 10C24 10 18 16 18 24C18 32 22 41 25 52C26 55 29 55 30 51L32 42L34 51C35 55 38 55 39 52C42 41 46 32 46 24C46 16 40 10 32 10Z" fill="#2d7d6f" fill-opacity="0.3" stroke="#1c3b66" stroke-width="1.7"/>
+    </svg>
+
+    <!-- Tiny Dental Instruments -->
+    <svg class="float-b absolute top-[19%] left-[9%] w-10 h-10 opacity-18" viewBox="0 0 64 64" fill="none">
+      <circle cx="40" cy="22" r="10.5" stroke="#1c3b66" stroke-width="2.6" fill="rgba(231,245,241,0.75)"/>
+      <path d="M32 30L14 52" stroke="#926d24" stroke-width="3.6" stroke-linecap="round"/>
+    </svg>
+    <svg class="float-a absolute top-[48%] left-[4%] w-9 h-9 opacity-15" style="animation-delay:-2s" viewBox="0 0 64 64" fill="none">
+      <path d="M14 50L42 22" stroke="#926d24" stroke-width="3.5" stroke-linecap="round"/>
+      <path d="M42 22C48 16 52 22 45 29" stroke="#2d7d6f" stroke-width="2.6" stroke-linecap="round"/>
+    </svg>
+    <svg class="float-b absolute top-[54%] right-[4%] w-9 h-9 opacity-15" style="animation-delay:-3.8s" viewBox="0 0 64 64" fill="none">
+      <path d="M16 48L34 30M22 54L40 36" stroke="#1c3b66" stroke-width="2.6" stroke-linecap="round"/>
+      <path d="M34 30C42 22 50 18 54 22C50 28 46 34 40 36" stroke="#926d24" stroke-width="2.4" stroke-linejoin="round"/>
+    </svg>
+    <svg class="float-a absolute bottom-[14%] right-[9%] w-10 h-10 opacity-18" style="animation-delay:-2.6s" viewBox="0 0 64 64" fill="none">
+      <path d="M16 48L36 28L44 36L24 56L16 48Z" fill="#d7b56d" fill-opacity="0.7" stroke="#926d24" stroke-width="1.6"/>
+      <path d="M40 24L52 12" stroke="#1c3b66" stroke-width="3" stroke-linecap="round"/>
+    </svg>
+
+    <!-- Soft Champagne-Gold Sparkles & Dust -->
+    <span class="float-a absolute top-[16%] right-[30%] w-2 h-2 rounded-full bg-champagne-400/55"></span>
+    <span class="float-c absolute top-[44%] right-[13%] w-2 h-2 rounded-full bg-champagne-500/50"></span>
+    <span class="float-d absolute top-[21%] left-[37%] w-2 h-2 rounded-full bg-champagne-400/50"></span>
+    <span class="float-b absolute top-[72%] left-[14%] w-2.5 h-2.5 rounded-full bg-mintpearl-500/35"></span>
+    <svg class="float-a absolute top-[28%] left-[44%] w-5 h-5 opacity-30" viewBox="0 0 24 24" fill="#d7b56d">
+      <path d="M12 2L14.4 9.6L22 12L14.4 14.4L12 22L9.6 14.4L2 12L9.6 9.6L12 2Z"/>
+    </svg>
+    <svg class="float-c absolute top-[75%] right-[11%] w-5 h-5 opacity-28" viewBox="0 0 24 24" fill="#d7b56d">
+      <path d="M12 2L14.4 9.6L22 12L14.4 14.4L12 22L9.6 14.4L2 12L9.6 9.6L12 2Z"/>
+    </svg>
+  </div>
+
+  <!-- Toast / Message Box (no alert/confirm) -->
+  <div id="toast" class="fixed bottom-5 left-1/2 -translate-x-1/2 z-50 hidden max-w-md w-[92%] rounded-2xl bg-sapphire-950 border border-champagne-400/70 text-champagne-300 px-5 py-3.5 shadow-2xl text-sm font-bold flex items-center justify-between gap-3 no-print">
+    <span id="toastText"></span>
+    <button type="button" onclick="hideToast()" class="text-white hover:text-champagne-300 text-xs font-extrabold">إغلاق</button>
+  </div>
+
+  <!-- STEP 1: ENTRY GATE (New Crest Emblem + Title + ONLY Name & Phone) -->
+  <section id="viewGate" class="relative z-10 min-h-dvh w-full flex items-center justify-center px-4 py-8 sm:py-10">
+    <div class="w-full max-w-md mx-auto my-auto rounded-[2rem] bg-ivory-50/88 backdrop-blur-2xl border border-champagne-400/50 p-7 sm:p-9 crest-shadow space-y-6">
+      <!-- Right-aligned Crest + Left-aligned Stacked Title in RTL -->
+      <div class="flex flex-row items-center justify-between gap-4 border-b border-champagne-500/20 pb-5">
+        <!-- Reference-Matched House-Frame Molar Crest Emblem (Right in RTL) -->
+        <div class="w-24 h-20 shrink-0 rounded-[1.5rem] bg-gradient-to-b from-sapphire-950 via-sapphire-900 to-sapphire-800 border border-champagne-400/80 flex items-center justify-center shadow-xl relative">
+          <svg class="w-20 h-18" viewBox="0 0 110 92" fill="none" aria-label="شعار بيت الأسنان">
+            <defs>
+              <linearGradient id="refHouseGold" x1="16" y1="8" x2="94" y2="84" gradientUnits="userSpaceOnUse">
+                <stop offset="0%" stop-color="#f7ebd0"/>
+                <stop offset="50%" stop-color="#d7b56d"/>
+                <stop offset="100%" stop-color="#9a7228"/>
+              </linearGradient>
+              <radialGradient id="refMolarGlow" cx="44%" cy="30%" r="70%">
+                <stop offset="0%" stop-color="#ffffff"/>
+                <stop offset="72%" stop-color="#f6f8fb"/>
+                <stop offset="100%" stop-color="#d5dde8"/>
+              </radialGradient>
+            </defs>
+            <!-- Sleek House-Frame Contour -->
+            <path d="M55 11L92 42C94.5 44.1 96 47.2 96 50.5V74C96 79.5 91.5 84 86 84H24C18.5 84 14 79.5 14 74V50.5C14 47.2 15.5 44.1 18 42L55 11Z" stroke="url(#refHouseGold)" stroke-width="2.6" stroke-linejoin="round"/>
+            <path d="M55 16.5L87.5 43.8C89.4 45.4 90.5 47.8 90.5 50.3V73.5C90.5 76.5 88 79 85 79H25C22 79 19.5 76.5 19.5 73.5V50.3C19.5 47.8 20.6 45.4 22.5 43.8L55 16.5Z" stroke="#e2e8f0" stroke-opacity="0.45" stroke-width="1.1"/>
+            <!-- Symmetrical Anatomical Molar Tooth at Center -->
+            <path d="M55 26C51.2 26 48.8 29.2 45.4 29.2C41.2 29.2 38.5 32.8 38.5 37.8C38.5 44.6 42.2 50.6 44.8 57.6L47.3 70.6C48.1 74.6 52.8 75.1 54.1 71.3L55 67.8L55.9 71.3C57.2 75.1 61.9 74.6 62.7 70.6L65.2 57.6C67.8 50.6 71.5 44.6 71.5 37.8C71.5 32.8 68.8 29.2 64.6 29.2C61.2 29.2 58.8 26 55 26Z" fill="url(#refMolarGlow)" stroke="#e2e8f0" stroke-width="1.2" stroke-linejoin="round"/>
+            <!-- Subtle Occlusal Groove & Enamel Specular Highlight -->
+            <path d="M46.5 34.2C50.2 37.6 59.8 37.6 63.5 34.2" stroke="#94a3b8" stroke-opacity="0.42" stroke-width="1.5" stroke-linecap="round"/>
+            <path d="M43.2 36.2C42.6 40.2 43.8 44.6 45.6 48.4" stroke="#ffffff" stroke-opacity="0.85" stroke-width="1.8" stroke-linecap="round"/>
+            <!-- Sweeping Champagne-Gold & Silver Ribbon Arcs -->
+            <path d="M23 64C29 79 54 85 78 70C91 61.5 96 47 92 36C93.5 49 84 63 67 70.5C49 78.5 31 73 23 64Z" fill="url(#refHouseGold)" opacity="0.9"/>
+            <path d="M26 57C20 67 28 79 44 82C61 85.5 79 77 88 64" stroke="#f1f5f9" stroke-opacity="0.7" stroke-width="1.4" stroke-linecap="round"/>
+          </svg>
+        </div>
+        <!-- Stacked Arabic & English Title (Left in RTL) -->
+        <div class="text-left flex-1 min-w-0">
+          <h1 class="text-2xl sm:text-3xl font-extrabold text-sapphire-950 tracking-tight leading-tight">بيت الأسنان</h1>
+          <p class="font-seriflux text-sm sm:text-base font-bold tracking-[0.22em] text-champagne-600 uppercase mt-0.5">BAYT AL-ASNAN</p>
+        </div>
+      </div>
+
+      <form onsubmit="proceedFromGate(event)" class="space-y-4 text-right">
+        <div>
+          <label for="gateName" class="block text-xs font-extrabold text-sapphire-900 mb-1.5">الاسم</label>
+          <input id="gateName" type="text" required placeholder="اكتب اسمك الكامل"
+            class="w-full rounded-2xl bg-white border border-champagne-500/35 text-sapphire-950 placeholder:text-slate-400 px-4 py-3 text-sm font-semibold focus:outline-none focus:border-champagne-600 focus:ring-2 focus:ring-champagne-400/30" />
+        </div>
+        <div>
+          <label for="gatePhone" class="block text-xs font-extrabold text-sapphire-900 mb-1.5">الرقم</label>
+          <input id="gatePhone" type="tel" required placeholder="مثال: 99001122"
+            class="w-full rounded-2xl bg-white border border-champagne-500/35 text-sapphire-950 placeholder:text-slate-400 px-4 py-3 text-sm font-semibold focus:outline-none focus:border-champagne-600 focus:ring-2 focus:ring-champagne-400/30" />
+        </div>
+        <button type="submit"
+          class="w-full py-3.5 rounded-2xl gold-foil-btn font-extrabold text-sm shadow-lg transition">
+          متابعة لاختيار الفرع والموعد ←
+        </button>
+      </form>
+    </div>
+  </section>
+
+  <!-- TOP NAVIGATION BAR (Hidden on Step 1 Gate) -->
+  <header id="appHeader" class="hidden sticky top-0 z-30 bg-ivory-50/90 backdrop-blur-md border-b border-champagne-500/30 no-print">
+    <div class="max-w-6xl mx-auto px-4 sm:px-6 py-3 flex flex-wrap items-center justify-between gap-3">
+      <button type="button" onclick="goToGate()" class="flex flex-row items-center gap-3 text-left">
+        <div class="w-10 h-10 shrink-0 rounded-xl bg-sapphire-950 border border-champagne-400/75 flex items-center justify-center">
+          <svg class="w-8 h-7" viewBox="0 0 110 92" fill="none">
+            <path d="M55 12L91 42C94 44.5 95 47.5 95 51V73C95 78.5 90.5 83 85 83H25C19.5 83 15 78.5 15 73V51C15 47.5 16 44.5 19 42L55 12Z" stroke="#ebd49d" stroke-width="4.2" stroke-linejoin="round"/>
+            <path d="M55 27.5C51.5 27.5 49.4 30.2 46.5 30.2C42.8 30.2 40.5 33.4 40.5 38C40.5 44.5 44 50.5 46.5 57.5L49 69.8C49.6 73.2 53.6 73.6 54.5 70.3L55 67.2L55.5 70.3C56.4 73.6 60.4 73.2 61 69.8L63.5 57.5C66 50.5 69.5 44.5 69.5 38C69.5 33.4 67.2 30.2 63.5 30.2C60.6 30.2 58.5 27.5 55 27.5Z" fill="#ffffff"/>
+            <path d="M24 66C34 79 68 82 89 61" stroke="#d7b56d" stroke-width="3.6" stroke-linecap="round"/>
+          </svg>
+        </div>
+        <div class="text-left">
+          <span class="block text-base font-extrabold text-sapphire-950 leading-tight">بيت الأسنان</span>
+          <span class="block text-[10px] font-bold tracking-widest text-champagne-600">BAYT AL-ASNAN</span>
+        </div>
+      </button>
+
+      <nav class="flex items-center gap-2">
+        <button id="tabBooking" type="button" onclick="switchView('booking')"
+          class="px-3.5 py-2 rounded-xl text-xs sm:text-sm font-extrabold transition gold-foil-btn">
+          حجز موعد
+        </button>
+        <button id="tabStaff" type="button" onclick="switchView('staff')"
+          class="px-3.5 py-2 rounded-xl text-xs sm:text-sm font-extrabold transition text-sapphire-900 hover:bg-ivory-200 flex items-center gap-1.5">
+          <span>قائمة المراجعين</span>
+          <span id="queueBadge" class="bg-mintpearl-100 text-mintpearl-600 text-xs px-2 py-0.5 rounded-full">0</span>
+        </button>
+        <button type="button" onclick="openGithubModal()"
+          class="px-3 py-2 rounded-xl text-xs sm:text-sm font-bold border border-champagne-500/45 text-sapphire-950 bg-white hover:bg-ivory-100 transition">
+          GitHub
+        </button>
+        <button id="logoutBtn" type="button" onclick="logoutStaff()"
+          class="hidden px-3 py-2 rounded-xl text-xs font-bold text-rose-700 hover:bg-rose-50 border border-rose-200 transition">
+          خروج
+        </button>
+      </nav>
+    </div>
+  </header>
+
+  <!-- MAIN CONTENT (Step 2 Booking & Step 3 Staff Queue) -->
+  <main id="appMain" class="hidden relative z-10 flex-1 max-w-6xl w-full mx-auto px-4 sm:px-6 py-7">
+    <!-- STEP 2: BRANCH & SLOT BOOKING -->
+    <section id="viewBooking" class="space-y-6">
+      <!-- Docked Side Interactive Tooth Tips Trigger with Cute Cartoon Dentist (Step 2) -->
+      <button type="button" onclick="openTipsDrawer()" aria-label="نصائح العناية بالأسنان مع طبيب الأسنان" title="اضغط لقراءة نصائح الأسنان"
+        class="side-tooth-btn fixed left-2 sm:left-3 top-1/2 z-40 rounded-2xl bg-gradient-to-b from-sapphire-950 via-sapphire-900 to-sapphire-800 border border-champagne-400/85 px-2 py-2.5 text-champagne-300 flex flex-col items-center gap-1 no-print hover:text-white transition">
+        <div class="relative w-12 h-12 flex items-center justify-center">
+          <!-- Cute Cartoon Dentist Framing the Tooth -->
+          <svg class="w-12 h-12 overflow-visible" viewBox="0 0 84 84" fill="none" aria-hidden="true">
+            <!-- Soft Halo Ring -->
+            <circle cx="42" cy="42" r="35" stroke="#ebd49d" stroke-opacity="0.35" stroke-width="1.4" stroke-dasharray="4 4"/>
+            <!-- Mini Dentist Coat Shoulders -->
+            <path d="M16 74C18 63 26 59 35 59H49C58 59 66 63 68 74" fill="#ffffff" stroke="#1c3b66" stroke-width="2" stroke-linejoin="round"/>
+            <!-- Stethoscope / Gold Collar Accent -->
+            <path d="M34 59L42 68L50 59" stroke="#d7b56d" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/>
+            <!-- Cute Dentist Head (Left-Top Framing) -->
+            <circle cx="24" cy="36" r="11.5" fill="#fde4cf" stroke="#1c3b66" stroke-width="2"/>
+            <!-- Hair & Dental Headband -->
+            <path d="M13 35C13 26 19 22 25 22C31 22 35 26 35 33C31 30 20 30 13 35Z" fill="#0a192f"/>
+            <path d="M15 29H33" stroke="#d7b56d" stroke-width="2.4" stroke-linecap="round"/>
+            <!-- Friendly Eyes & Smile -->
+            <circle cx="21" cy="37" r="1.4" fill="#0a192f"/>
+            <circle cx="28" cy="37" r="1.4" fill="#0a192f"/>
+            <path d="M21.5 41.5C23 43.3 26 43.3 27.5 41.5" stroke="#926d24" stroke-width="1.7" stroke-linecap="round"/>
+            <!-- Waving Hand & Dental Mirror (Right Framing) -->
+            <g class="dentist-wave">
+              <path d="M58 54L68 42" stroke="#d7b56d" stroke-width="3" stroke-linecap="round"/>
+              <circle cx="71" cy="37" r="6.5" fill="#e7f5f1" stroke="#1c3b66" stroke-width="2"/>
+              <path d="M68.5 35L73.5 39" stroke="#ffffff" stroke-width="1.6" stroke-linecap="round"/>
+            </g>
+            <!-- Center Highlighted Tooth -->
+            <path d="M44 26C37.5 26 32.5 30.8 32.5 37.6C32.5 44 35.8 50.8 38.6 60.8C39.3 63.4 42.5 63.5 43.3 60.7L44.6 54.8L45.9 60.7C46.7 63.5 49.9 63.4 50.6 60.8C53.4 50.8 56.7 44 56.7 37.6C56.7 30.8 51.7 26 44 26Z" fill="#ffffff" stroke="#d7b56d" stroke-width="2.2" stroke-linejoin="round"/>
+            <path d="M39.5 35.5C40.5 39.5 41.5 42.5 42 45" stroke="#cbd5e1" stroke-width="1.6" stroke-linecap="round"/>
+          </svg>
+        </div>
+        <span class="text-[10px] font-extrabold leading-tight">نصائح د. سن</span>
+      </button>
+
+      <div class="grid grid-cols-1 lg:grid-cols-12 gap-6 items-start">
+        <div class="lg:col-span-8 bg-ivory-50/92 backdrop-blur-xl text-sapphire-950 rounded-[1.75rem] border border-champagne-400/45 crest-shadow p-5 sm:p-6 space-y-6">
+          <div class="flex flex-wrap items-center justify-between gap-2 border-b border-champagne-500/20 pb-3.5">
+            <div>
+              <h2 class="text-lg font-extrabold text-sapphire-950">تخصيص الموعد</h2>
+              <p id="branchAddressHint" class="text-xs text-slate-600"></p>
+            </div>
+            <span id="selectedDateLabel" class="text-xs font-bold text-mintpearl-600 bg-mintpearl-100 border border-mintpearl-500/25 px-3 py-1 rounded-full"></span>
+          </div>
+
+          <!-- 4 Side-by-Side Booking Boxes on Desktop -->
+          <div class="grid grid-cols-1 sm:grid-cols-2 xl:grid-cols-4 gap-3.5 items-stretch">
+            <!-- Box 1: الفرع -->
+            <div class="rounded-2xl bg-white border border-champagne-500/30 p-3.5 space-y-2.5 flex flex-col">
+              <div class="text-xs font-extrabold text-champagne-600 border-b border-champagne-500/15 pb-1.5">1. الفرع</div>
+              <button type="button" id="branchSalmiyaBtn" onclick="selectBranch('السالمية')"
+                class="p-3 rounded-xl border text-right transition gold-foil-btn shadow-sm">
+                <div class="font-extrabold text-xs">فرع السالمية</div>
+                <div class="text-[10px] opacity-90 mt-0.5">شارع سالم المبارك</div>
+                <div class="text-[10px] opacity-80">+965 2570 1122</div>
+              </button>
+              <button type="button" id="branchKhaitanBtn" onclick="selectBranch('خيطان')"
+                class="p-3 rounded-xl border text-right transition bg-ivory-50 text-sapphire-950 border-champagne-500/25 hover:border-champagne-600">
+                <div class="font-extrabold text-xs">فرع خيطان</div>
+                <div class="text-[10px] text-slate-600 mt-0.5">قطعة 2، المطار التجاري</div>
+                <div class="text-[10px] text-slate-500">+965 2470 3344</div>
+              </button>
+            </div>
+
+            <!-- Box 2: الدكتور -->
+            <div class="rounded-2xl bg-white border border-champagne-500/30 p-3.5 space-y-2.5 flex flex-col">
+              <div class="text-xs font-extrabold text-champagne-600 border-b border-champagne-500/15 pb-1.5">2. الدكتور</div>
+              <div id="doctorsGrid" class="space-y-2 flex-1"></div>
+            </div>
+
+            <!-- Box 3: اليوم / الموعد -->
+            <div class="rounded-2xl bg-white border border-champagne-500/30 p-3.5 space-y-2.5 flex flex-col">
+              <div class="text-xs font-extrabold text-champagne-600 border-b border-champagne-500/15 pb-1.5">3. الموعد / اليوم</div>
+              <div id="daysGrid" class="grid grid-cols-2 gap-1.5 max-h-64 overflow-y-auto pl-0.5"></div>
+            </div>
+
+            <!-- Box 4: الساعة -->
+            <div class="rounded-2xl bg-white border border-champagne-500/30 p-3.5 space-y-2.5 flex flex-col">
+              <div class="text-xs font-extrabold text-champagne-600 border-b border-champagne-500/15 pb-1.5">4. الساعة</div>
+              <div id="slotsGrid" class="grid grid-cols-2 gap-1.5 max-h-64 overflow-y-auto pl-0.5"></div>
+            </div>
+          </div>
+        </div>
+
+        <div class="lg:col-span-4 bg-ivory-50/92 backdrop-blur-xl text-sapphire-950 rounded-[1.75rem] border border-champagne-400/45 crest-shadow p-5 sm:p-6 space-y-5">
+          <form id="bookingForm" onsubmit="submitBooking(event)" class="space-y-4">
+            <div>
+              <label for="patientName" class="block text-xs font-extrabold text-sapphire-900 mb-1.5">الاسم الكامل *</label>
+              <input id="patientName" type="text" required
+                class="w-full rounded-xl bg-white border border-champagne-500/35 text-sapphire-950 px-3.5 py-2.5 text-sm focus:outline-none focus:border-sapphire-900" />
+            </div>
+            <div>
+              <label for="patientPhone" class="block text-xs font-extrabold text-sapphire-900 mb-1.5">رقم الهاتف *</label>
+              <input id="patientPhone" type="tel" required
+                class="w-full rounded-xl bg-white border border-champagne-500/35 text-sapphire-950 px-3.5 py-2.5 text-sm focus:outline-none focus:border-sapphire-900" />
+            </div>
+            <div>
+              <label for="patientAddress" class="block text-xs font-extrabold text-sapphire-900 mb-1.5">العنوان التفصيلي *</label>
+              <input id="patientAddress" type="text" required
+                class="w-full rounded-xl bg-white border border-champagne-500/35 text-sapphire-950 px-3.5 py-2.5 text-sm focus:outline-none focus:border-sapphire-900" />
+            </div>
+            <div class="rounded-xl bg-ivory-100 border border-champagne-500/30 p-3.5 text-xs space-y-1">
+              <div class="font-extrabold text-champagne-600">ملخص الموعد المختار:</div>
+              <div id="summaryText" class="text-sapphire-950 font-semibold">يرجى اختيار اليوم والساعة المتاحة</div>
+            </div>
+            <button type="submit" id="submitBtn"
+              class="w-full py-3 rounded-xl gold-foil-btn font-extrabold text-sm shadow-md disabled:opacity-40 transition">
+              تأكيد حجز الموعد
+            </button>
+          </form>
+
+          <div id="receiptCard" class="hidden rounded-2xl bg-mintpearl-100 border border-mintpearl-500/40 p-5 space-y-3">
+            <div class="flex items-center justify-between">
+              <span class="text-mintpearl-600 font-extrabold text-base">تم تأكيد حجزك بنجاح ✅</span>
+              <span id="receiptCode" class="text-xs font-bold bg-sapphire-950 text-champagne-300 px-2.5 py-1 rounded-lg"></span>
+            </div>
+            <div id="receiptDetails" class="text-sm text-sapphire-950 space-y-1"></div>
+            <button type="button" onclick="resetReceipt()" class="w-full mt-2 py-2.5 rounded-xl bg-sapphire-950 hover:bg-sapphire-900 text-champagne-300 font-bold text-sm transition">
+              حجز موعد آخر
+            </button>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- STEP 3: OWNER QUEUE & MANAGEMENT (PIN 2026) -->
+    <section id="viewStaff" class="hidden space-y-6">
+      <div class="bg-ivory-50 text-sapphire-950 rounded-[1.75rem] border border-champagne-400/50 crest-shadow p-5 sm:p-7 space-y-5 print-card">
+        <div class="flex flex-wrap items-center justify-between gap-3 border-b border-champagne-500/20 pb-4">
+          <div>
+            <span class="text-xs font-extrabold text-mintpearl-600">حساب الإدارة • PIN 2026</span>
+            <h2 class="text-xl sm:text-2xl font-extrabold text-sapphire-950">قائمة المراجعين والمواعيد</h2>
+            <p class="text-xs text-slate-600">الترتيب، الاسم، الهاتف، الفرع/العنوان، اليوم، والساعة + أدوات النسخ الاحتياطي</p>
+          </div>
+          <div class="flex flex-wrap items-center gap-2 no-print">
+            <button type="button" onclick="openManageModal()" class="px-3.5 py-2 rounded-xl gold-foil-btn text-xs sm:text-sm font-bold transition">
+              إدارة الأيام والساعات
+            </button>
+            <button type="button" onclick="exportCSV()" class="px-3.5 py-2 rounded-xl bg-mintpearl-600 hover:bg-mintpearl-500 text-white text-xs sm:text-sm font-bold transition">
+              تصدير CSV (جوجل شيت / إكسل)
+            </button>
+            <button type="button" onclick="exportJSON()" class="px-3.5 py-2 rounded-xl bg-sapphire-900 hover:bg-sapphire-950 text-champagne-300 text-xs sm:text-sm font-bold transition">
+              نسخة احتياطية JSON
+            </button>
+            <label class="px-3.5 py-2 rounded-xl bg-white hover:bg-ivory-100 text-sapphire-950 border border-champagne-500/35 text-xs sm:text-sm font-bold transition cursor-pointer">
+              استيراد JSON
+              <input type="file" accept=".json,application/json" onchange="importJSON(event)" class="hidden" />
+            </label>
+            <button type="button" onclick="window.print()" class="px-3.5 py-2 rounded-xl bg-white hover:bg-ivory-100 text-sapphire-950 border border-champagne-500/35 text-xs sm:text-sm font-bold transition">
+              طباعة
+            </button>
+          </div>
+        </div>
+
+        <div class="grid grid-cols-1 sm:grid-cols-3 gap-3 no-print">
+          <input id="staffSearch" type="text" oninput="renderStaffQueue()" placeholder="بحث بالاسم أو الهاتف..."
+            class="rounded-xl border border-champagne-500/35 bg-white px-3.5 py-2 text-sm font-semibold focus:outline-none focus:border-sapphire-900" />
+          <select id="staffBranchFilter" onchange="renderStaffQueue()"
+            class="rounded-xl border border-champagne-500/35 bg-white px-3 py-2 text-sm font-bold focus:outline-none focus:border-sapphire-900">
+            <option value="ALL">كل الفروع (السالمية وخيطان)</option>
+            <option value="السالمية">السالمية</option>
+            <option value="خيطان">خيطان</option>
+          </select>
+          <select id="staffSortBy" onchange="renderStaffQueue()"
+            class="rounded-xl border border-champagne-500/35 bg-white px-3 py-2 text-sm font-bold focus:outline-none focus:border-sapphire-900">
+            <option value="TIME">الترتيب حسب اليوم والساعة</option>
+            <option value="ORDER">الترتيب حسب وقت التسجيل</option>
+          </select>
+        </div>
+
+        <div id="queueCountText" class="text-xs font-extrabold text-sapphire-900"></div>
+
+        <div class="overflow-x-auto border border-champagne-500/25 rounded-2xl">
+          <table class="w-full text-right border-collapse text-sm">
+            <thead class="bg-sapphire-950 text-champagne-300 text-xs font-extrabold">
+              <tr>
+                <th class="py-3.5 px-4">#</th>
+                <th class="py-3.5 px-4">الاسم</th>
+                <th class="py-3.5 px-4">رقم الهاتف</th>
+                <th class="py-3.5 px-4">الفرع / العنوان</th>
+                <th class="py-3.5 px-4">الدكتور</th>
+                <th class="py-3.5 px-4">اليوم</th>
+                <th class="py-3.5 px-4">الساعة</th>
+                <th class="py-3.5 px-4 no-print">إجراء</th>
+              </tr>
+            </thead>
+            <tbody id="staffQueueBody" class="divide-y divide-champagne-500/15 bg-white"></tbody>
+          </table>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- PIN Modal -->
+  <div id="pinModal" class="fixed inset-0 z-50 hidden bg-sapphire-950/60 backdrop-blur-sm flex items-center justify-center p-4 no-print">
+    <div class="bg-ivory-50 text-sapphire-950 rounded-3xl max-w-sm w-full p-6 border border-champagne-400/60 shadow-2xl space-y-4">
+      <div class="flex items-center justify-between">
+        <h3 class="text-lg font-extrabold text-sapphire-950">دخول الإدارة</h3>
+        <button type="button" onclick="closePinModal()" class="text-slate-400 hover:text-sapphire-950 font-bold">✕</button>
+      </div>
+      <form onsubmit="handlePinLogin(event)" class="space-y-3">
+        <div>
+          <label for="staffPinInput" class="block text-xs font-bold text-sapphire-900 mb-1">رمز الدخول (PIN)</label>
+          <input id="staffPinInput" type="password" inputmode="numeric" required placeholder="أدخل الرمز السري"
+            class="w-full rounded-xl bg-white border border-champagne-500/40 px-4 py-2.5 text-sm font-bold text-sapphire-950 focus:outline-none focus:border-sapphire-900" />
+          <p class="text-[11px] text-slate-500 mt-1">رمز التجربة الافتراضي: 2026</p>
+        </div>
+        <button type="submit" class="w-full py-2.5 rounded-xl gold-foil-btn font-extrabold text-sm">
+          فتح قائمة المراجعين
+        </button>
+      </form>
+    </div>
+  </div>
+
+  <!-- Per-Branch Schedule Modal -->
+  <div id="manageModal" class="fixed inset-0 z-50 hidden bg-sapphire-950/60 backdrop-blur-xs flex items-center justify-center p-4 no-print">
+    <div class="bg-ivory-50 text-sapphire-950 rounded-3xl max-w-2xl w-full max-h-[88vh] overflow-y-auto p-6 space-y-5 shadow-2xl border border-champagne-400/60">
+      <div class="flex items-center justify-between border-b border-champagne-500/20 pb-3">
+        <div>
+          <h4 class="text-lg font-extrabold text-sapphire-950">إدارة الأيام والساعات لكل فرع</h4>
+          <p class="text-xs text-slate-600">تحكم مستقل بجدول السالمية وخيطان</p>
+        </div>
+        <button type="button" onclick="closeManageModal()" class="text-slate-400 hover:text-sapphire-950 font-bold text-lg">✕</button>
+      </div>
+
+      <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+        <div>
+          <label for="manageBranchSelect" class="block text-xs font-bold text-sapphire-900 mb-1">الفرع</label>
+          <select id="manageBranchSelect" onchange="renderManageSlots()" class="w-full rounded-xl border border-champagne-500/35 bg-white px-3.5 py-2.5 text-sm font-bold">
+            <option value="السالمية">السالمية</option>
+            <option value="خيطان">خيطان</option>
+          </select>
+        </div>
+        <div>
+          <label for="manageDateSelect" class="block text-xs font-bold text-sapphire-900 mb-1">اليوم</label>
+          <select id="manageDateSelect" onchange="renderManageSlots()" class="w-full rounded-xl border border-champagne-500/35 bg-white px-3.5 py-2.5 text-sm font-semibold"></select>
+        </div>
+  <!-- Corner Cartoon Dentist Widget (Visible on Step 2 & Step 3, RTL-friendly bottom-right) -->
+  <button id="cornerDentistBtn" type="button" onclick="openTipsDrawer('brushing')"
+    aria-label="دكتور الأسنان الكرتوني - افتح نصائح العناية بالأسنان"
+    class="corner-dentist-widget hidden fixed bottom-4 right-4 sm:bottom-6 sm:right-6 z-40 group flex items-end gap-2.5 rounded-3xl bg-gradient-to-br from-sapphire-950 via-sapphire-900 to-sapphire-800 border border-champagne-400/85 px-3 py-2.5 shadow-2xl hover:border-champagne-300 transition no-print">
+    <div class="relative w-14 h-14 shrink-0 flex items-center justify-center">
+      <svg class="w-14 h-14 overflow-visible" viewBox="0 0 92 92" fill="none" aria-hidden="true">
+        <circle cx="46" cy="46" r="40" fill="rgba(231,245,241,0.12)" stroke="#ebd49d" stroke-opacity="0.45" stroke-width="1.4" stroke-dasharray="3 3"/>
+        <path d="M22 82C25 68 34 64 46 64C58 64 67 68 70 82" fill="#ffffff" stroke="#d7b56d" stroke-width="2.2" stroke-linejoin="round"/>
+        <path d="M38 64L46 75L54 64" stroke="#b88f3b" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/>
+        <circle cx="46" cy="43" r="17" fill="#fde4cf" stroke="#d7b56d" stroke-width="2"/>
+        <path d="M29 41C29 28 37 22 46 22C55 22 63 28 63 41C57 35 35 35 29 41Z" fill="#0a192f"/>
+        <path d="M31 33H61" stroke="#ebd49d" stroke-width="2.8" stroke-linecap="round"/>
+        <circle cx="46" cy="33" r="3" fill="#2d7d6f" stroke="#ffffff" stroke-width="1.2"/>
+        <circle cx="40" cy="45" r="2" fill="#0a192f"/>
+        <circle cx="52" cy="45" r="2" fill="#0a192f"/>
+        <path d="M41.5 51.5C43.8 54.3 48.2 54.3 50.5 51.5" stroke="#926d24" stroke-width="2.2" stroke-linecap="round"/>
+        <g class="dentist-wave">
+          <path d="M65 66L78 52" stroke="#ebd49d" stroke-width="3.6" stroke-linecap="round"/>
+          <circle cx="81" cy="46" r="7.5" fill="#e7f5f1" stroke="#d7b56d" stroke-width="2.2"/>
+          <path d="M77.5 43.5L84.5 48.5" stroke="#ffffff" stroke-width="1.8" stroke-linecap="round"/>
+        </g>
+      </svg>
+    </div>
+    <div class="text-right pr-0.5 pb-1">
+      <div class="flex items-center gap-1.5">
+        <span class="text-xs font-extrabold text-champagne-300 group-hover:text-white">د. سن</span>
+        <span class="text-[10px] font-extrabold bg-mintpearl-100 text-mintpearl-600 px-2 py-0.5 rounded-full">نصايح</span>
+      </div>
+      <div class="text-[10px] text-ivory-100/85 mt-0.5">اضغط لإرشادات العناية</div>
+    </div>
+  </button>
+
+  <!-- Dental Care Tips Drawer / Modal (Triggered by Side Tooth or Corner Cartoon Dentist) -->
+  <div id="tipsDrawer" class="fixed inset-0 z-50 hidden bg-sapphire-950/55 backdrop-blur-xs flex justify-start no-print" onclick="handleTipsBackdropClick(event)">
+    <aside class="bg-ivory-50 text-sapphire-950 w-full max-w-md h-full overflow-y-auto p-6 border-r border-champagne-400/60 shadow-2xl flex flex-col justify-between space-y-5">
+      <div class="space-y-4">
+        <div class="flex items-center justify-between border-b border-champagne-500/25 pb-3.5">
+          <div class="flex items-center gap-2.5">
+            <div class="w-10 h-10 rounded-xl bg-sapphire-950 border border-champagne-400/70 flex items-center justify-center">
+              <svg class="w-6 h-6" viewBox="0 0 64 64" fill="none">
+                <path d="M32 9C23.5 9 17 15 17 23.5C17 31.5 21 40 24.5 52.5C25.4 55.8 29.4 55.9 30.4 52.4L32 45L33.6 52.4C34.6 55.9 38.6 55.8 39.5 52.5C43 40 47 31.5 47 23.5C47 15 40.5 9 32 9Z" fill="#ffffff" stroke="#ebd49d" stroke-width="2"/>
+              </svg>
+            </div>
+            <div>
+              <h4 class="text-lg font-extrabold text-sapphire-950">نصائح د. سن</h4>
+              <p class="text-xs text-slate-600">إرشادات يومية لحماية ابتسامتك</p>
+            </div>
+          </div>
+          <button type="button" onclick="closeTipsDrawer()" class="text-slate-400 hover:text-sapphire-950 font-bold text-lg">✕</button>
+        </div>
+
+        <!-- Category Tabs -->
+        <div class="grid grid-cols-3 gap-1.5 bg-ivory-200/70 p-1 rounded-2xl border border-champagne-500/20">
+          <button id="tipsTab-brushing" type="button" onclick="setTipsCategory('brushing')"
+            class="py-2 px-2 rounded-xl text-[11px] font-extrabold transition gold-foil-btn">
+            تفريش الأسنان
+          </button>
+          <button id="tipsTab-ortho" type="button" onclick="setTipsCategory('ortho')"
+            class="py-2 px-2 rounded-xl text-[11px] font-extrabold transition text-sapphire-900 hover:bg-white">
+            التقويم والحشوات
+          </button>
+          <button id="tipsTab-aftercare" type="button" onclick="setTipsCategory('aftercare')"
+            class="py-2 px-2 rounded-xl text-[11px] font-extrabold transition text-sapphire-900 hover:bg-white">
+            بعد العلاجات
+          </button>
+        </div>
+
+        <!-- Active Tip Spotlight + Navigation -->
+        <div class="rounded-2xl bg-sapphire-950 text-ivory-50 border border-champagne-400/60 p-4 space-y-3 shadow-md">
+          <div class="flex items-center justify-between text-[11px] text-champagne-300 font-bold">
+            <span id="tipsCategoryLabel">تفريش الأسنان</span>
+            <span id="tipsCounter">1 / 2</span>
+          </div>
+          <div id="activeTipTitle" class="text-base font-extrabold text-white"></div>
+          <p id="activeTipBody" class="text-xs text-ivory-100/90 leading-relaxed"></p>
+          <div class="flex items-center justify-between pt-1">
+            <button type="button" onclick="stepTip(-1)" class="px-3 py-1.5 rounded-xl bg-white/10 hover:bg-white/20 text-champagne-300 text-xs font-extrabold transition">
+              → السابقة
+            </button>
+            <button type="button" onclick="stepTip(1)" class="px-3 py-1.5 rounded-xl bg-champagne-400 text-sapphire-950 hover:bg-champagne-300 text-xs font-extrabold transition">
+              التالية ←
+            </button>
+          </div>
+        </div>
+
+        <!-- Category Tip Cards List -->
+        <div id="tipsCardsList" class="space-y-2.5 text-sm"></div>
+      </div>
+
+      <button type="button" onclick="closeTipsDrawer()" class="w-full py-3 rounded-xl gold-foil-btn font-extrabold text-sm">
+        إغلاق والعودة
+      </button>
+    </aside>
+  </div>
+
+  <script>
+    const STORAGE_KEYS = {
+      BOOKINGS: 'bayt_al_asnan_bookings_gh_v2',
+      SETTINGS: 'bayt_al_asnan_settings_gh_v2',
+      AUTH: 'bayt_al_asnan_auth_gh_v2'
+    };
+    const STAFF_PIN = '2026';
+    const BRANCH_INFO = {
+      'السالمية': { address: 'السالمية - شارع سالم المبارك، مجمع الفنار الطبي', phone: '+965 2570 1122' },
+      'خيطان': { address: 'خيطان - قطعة 2، شارع المطار التجاري', phone: '+965 2470 3344' }
+    };
+    const DOCTORS_BY_BRANCH = {
+      'السالمية': [
+        { id: 'sara', name: 'د. سارة المنصور', specialty: 'تجميل وتقويم الأسنان' },
+        { id: 'tariq', name: 'د. طارق العتيبي', specialty: 'علاج الجذور والزراعة' }
+      ],
+      'خيطان': [
+        { id: 'noura', name: 'د. نورا الحربي', specialty: 'طب أسنان الأطفال والوقاية' },
+        { id: 'yousef', name: 'د. يوسف الشمري', specialty: 'تركيبات وتبييض الأسنان' }
+      ]
+    };
+    const DEFAULT_SLOTS = ['10:00', '10:45', '11:30', '12:15', '16:30', '17:15', '18:00', '18:45', '19:30', '20:15'];
+    const ARABIC_DAYS = ['الأحد', 'الاثنين', 'الثلاثاء', 'الأربعاء', 'الخميس', 'الجمعة', 'السبت'];
+    const ARABIC_MONTHS = ['يناير', 'فبراير', 'مارس', 'أبريل', 'مايو', 'يونيو', 'يوليو', 'أغسطس', 'سبتمبر', 'أكتوبر', 'نوفمبر', 'ديسمبر'];
+
+    let state = {
+      isLoggedIn: false,
+      activeView: 'gate',
+      bookings: [],
+      settings: { closedDays: { 'السالمية': {}, 'خيطان': {} }, disabledSlots: { 'السالمية': {}, 'خيطان': {} } },
+      selectedBranch: 'السالمية',
+      selectedDoctor: 'د. سارة المنصور',
+      selectedDate: null,
+      selectedSlot: null,
+      tipsCategory: 'brushing',
+      tipsIndex: 0
+    };
+    const TIPS_DATA = {
+      brushing: {
+        label: 'تفريش الأسنان',
+        items: [
+          { icon: '🪥', title: 'التفريش مرتين يومياً', body: 'استخدم فرشاة ناعمة ومعجوناً يحتوي على الفلورايد لمدة دقيقتين صباحاً ومساءً بحركات دائرية لطيفة.' },
+          { icon: '🧵', title: 'الخيط الطبي اليومي', body: 'نظّف ما بين الأسنان مرة يومياً لإزالة البلاك وبقايا الطعام في الأماكن التي لا تصل إليها الفرشاة.' }
+        ]
+      },
+      ortho: {
+        label: 'التقويم والحشوات',
+        items: [
+          { icon: '🦷', title: 'حماية التقويم الشفاف والثابت', body: 'اشطف التقويم بالماء الفاتر بعد كل وجبة واحفظه في علبته المخصصة لتجنب الكسر أو الفقدان.' },
+          { icon: '🛡️', title: 'الابتعاد عن القضم المباشر', body: 'تجنّب قضم المكسرات الصلبة أو الثلج على الحشوات التجميلية والتركيبات للحفاظ على لمعانها.' }
+        ]
+      },
+      aftercare: {
+        label: 'بعد العلاجات',
+        items: [
+          { icon: '✨', title: 'العناية بعد التبييض', body: 'تجنّب القهوة والشاي والمشروبات الغازية والملوّنات أول 48 ساعة بعد جلسة التبييض.' },
+          { icon: '❄️', title: 'تخفيف حساسية الأسنان', body: 'انتظر 30 دقيقة بعد الأحماض قبل التفريش، واحجز فحصاً دورياً كل 6 أشهر في السالمية أو خيطان.' }
+        ]
+      }
+    };
+    function isSlotBooked(iso, slot, branch = state.selectedBranch, doctor = state.selectedDoctor) {
+      return state.bookings.some(b => b.branch === branch && b.doctor === doctor && b.date === iso && b.slot === slot);
+    }
+
+    function getAvailableSlots(iso, branch = state.selectedBranch, doctor = state.selectedDoctor) {
+      return DEFAULT_SLOTS.filter(slot => !isSlotDisabled(iso, slot, branch) && !isSlotBooked(iso, slot, branch, doctor));
+    }
+
+    function getUpcomingDates(count = 14) {
+      const list = [];
+      const base = new Date();
+      base.setHours(0, 0, 0, 0);
+      for (let i = 0; i < count; i++) {
+        const d = new Date(base);
+        d.setDate(base.getDate() + i);
+        list.push({
+          iso: formatISO(d),
+          dayName: ARABIC_DAYS[d.getDay()],
+          dayNum: d.getDate(),
+          monthName: ARABIC_MONTHS[d.getMonth()],
+          isFriday: d.getDay() === 5
+        });
+      }
+      return list;
+    }
+
+    function getDayNameFromISO(iso) {
+      const [y, m, d] = iso.split('-').map(Number);
+      return ARABIC_DAYS[new Date(y, m - 1, d).getDay()] || '';
+    }
+
+    function formatSlotLabel(slot) {
+      const [hStr, mStr] = slot.split(':');
+      const h = parseInt(hStr, 10);
+      return `${h % 12 === 0 ? 12 : h % 12}:${mStr} ${h >= 12 ? 'م' : 'ص'}`;
+    }
+
+    function isDayOpen(dateObj, branch = state.selectedBranch) {
+      const override = state.settings.closedDays?.[branch]?.[dateObj.iso];
+      if (typeof override === 'boolean') return !override;
+      return !dateObj.isFriday;
+    }
+
+    function isSlotDisabled(iso, slot, branch = state.selectedBranch) {
+      return Boolean(state.settings.disabledSlots?.[branch]?.[iso]?.[slot]);
+    }
+
+    function isSlotBooked(iso, slot, branch = state.selectedBranch) {
+      return state.bookings.some(b => b.branch === branch && b.date === iso && b.slot === slot);
+    }
+
+    function getAvailableSlots(iso, branch = state.selectedBranch) {
+      return DEFAULT_SLOTS.filter(slot => !isSlotDisabled(iso, slot, branch) && !isSlotBooked(iso, slot, branch));
+    }
+
+    function loadState() {
+      try {
+        state.isLoggedIn = localStorage.getItem(STORAGE_KEYS.AUTH) === '1';
+        const s = localStorage.getItem(STORAGE_KEYS.SETTINGS);
+        if (s) state.settings = JSON.parse(s);
+        const b = localStorage.getItem(STORAGE_KEYS.BOOKINGS);
+        if (b) {
+          state.bookings = JSON.parse(b);
+        } else {
+          seedDemoData();
+        }
+      } catch {
+        seedDemoData();
+      }
+    }
+
+    function saveBookings() { localStorage.setItem(STORAGE_KEYS.BOOKINGS, JSON.stringify(state.bookings)); }
+    function saveSettings() { localStorage.setItem(STORAGE_KEYS.SETTINGS, JSON.stringify(state.settings)); }
+
+    function seedDemoData() {
+      const dates = getUpcomingDates(10).filter(d => !d.isFriday);
+      const d0 = dates[0]?.iso || formatISO(new Date());
+      const d1 = dates[1]?.iso || d0;
+      state.bookings = [
+        { id: 'BA-201', seq: 1, name: 'فاطمة المطيري', phone: '99112233', branch: 'السالمية', doctor: 'د. سارة المنصور', address: BRANCH_INFO['السالمية'].address, date: d0, slot: '10:00' },
+        { id: 'BA-202', seq: 2, name: 'عبدالله الدوسري', phone: '66223344', branch: 'خيطان', doctor: 'د. نورا الحربي', address: BRANCH_INFO['خيطان'].address, date: d0, slot: '11:30' },
+        { id: 'BA-203', seq: 3, name: 'نورة الرشيدي', phone: '55334455', branch: 'السالمية', doctor: 'د. طارق العتيبي', address: BRANCH_INFO['السالمية'].address, date: d1, slot: '17:15' }
+      ];
+      state.settings = { closedDays: { 'السالمية': {}, 'خيطان': {} }, disabledSlots: { 'السالمية': {}, 'خيطان': {} } };
+      saveBookings();
+      saveSettings();
+    }
+
+    function proceedFromGate(e) {
+      e.preventDefault();
+      const name = document.getElementById('gateName').value.trim();
+      const phone = document.getElementById('gatePhone').value.trim();
+      if (!name || !phone) return;
+      document.getElementById('patientName').value = name;
+      document.getElementById('patientPhone').value = phone;
+      document.getElementById('patientAddress').value = BRANCH_INFO[state.selectedBranch].address;
+      state.activeView = 'booking';
+      syncShell();
+      renderAll();
+    }
+
+    function goToGate() {
+      state.activeView = 'gate';
+      syncShell();
+    }
+
+    function openPinModal() {
+      document.getElementById('staffPinInput').value = '';
+      document.getElementById('pinModal').classList.remove('hidden');
+      document.getElementById('staffPinInput').focus();
+    }
+
+    function closePinModal() { document.getElementById('pinModal').classList.add('hidden'); }
+
+    function handlePinLogin(e) {
+      e.preventDefault();
+      if (document.getElementById('staffPinInput').value.trim() !== STAFF_PIN) {
+        showToast('رمز الدخول غير صحيح (الرمز التجريبي: 2026)');
+        return;
+      }
+      state.isLoggedIn = true;
+      localStorage.setItem(STORAGE_KEYS.AUTH, '1');
+      closePinModal();
+      state.activeView = 'staff';
+      syncShell();
+      renderAll();
+      showToast('تم فتح قائمة المراجعين الخاصة بالإدارة');
+    }
+
+    function logoutStaff() {
+      state.isLoggedIn = false;
+      localStorage.removeItem(STORAGE_KEYS.AUTH);
+      state.activeView = 'gate';
+      syncShell();
+      showToast('تم تسجيل الخروج');
+    }
+
+    function switchView(view) {
+      if (view === 'staff' && !state.isLoggedIn) {
+        openPinModal();
+        return;
+      }
+      state.activeView = view;
+      syncShell();
+      renderAll();
+    }
+
+    function syncShell() {
+      const gate = document.getElementById('viewGate');
+      const header = document.getElementById('appHeader');
+      const main = document.getElementById('appMain');
+      const booking = document.getElementById('viewBooking');
+      const staff = document.getElementById('viewStaff');
+      const logoutBtn = document.getElementById('logoutBtn');
+      const tabBooking = document.getElementById('tabBooking');
+      const tabStaff = document.getElementById('tabStaff');
+      const cornerDentist = document.getElementById('cornerDentistBtn');
+
+      if (state.activeView === 'gate') {
+        gate.classList.remove('hidden');
+        header.classList.add('hidden');
+        main.classList.add('hidden');
+        cornerDentist?.classList.add('hidden');
+        return;
+      }
+
+      gate.classList.add('hidden');
+      header.classList.remove('hidden');
+      main.classList.remove('hidden');
+      cornerDentist?.classList.remove('hidden');
+      logoutBtn.classList.toggle('hidden', !state.isLoggedIn);
+
+      if (state.activeView === 'staff') {
+        staff.classList.remove('hidden');
+        booking.classList.add('hidden');
+        tabStaff.className = 'px-3.5 py-2 rounded-xl text-xs sm:text-sm font-extrabold transition gold-foil-btn flex items-center gap-1.5';
+        tabBooking.className = 'px-3.5 py-2 rounded-xl text-xs sm:text-sm font-extrabold transition text-sapphire-900 hover:bg-ivory-200';
+      } else {
+        booking.classList.remove('hidden');
+        staff.classList.add('hidden');
+        tabBooking.className = 'px-3.5 py-2 rounded-xl text-xs sm:text-sm font-extrabold transition gold-foil-btn';
+        tabStaff.className = 'px-3.5 py-2 rounded-xl text-xs sm:text-sm font-extrabold transition text-sapphire-900 hover:bg-ivory-200 flex items-center gap-1.5';
+      }
+    }
+
+    function selectBranch(branch) {
+      state.selectedBranch = branch;
+      const docs = DOCTORS_BY_BRANCH[branch] || [];
+      if (!docs.some(d => d.name === state.selectedDoctor)) {
+        state.selectedDoctor = docs[0]?.name || '';
+      }
+      state.selectedSlot = null;
+      const sBtn = document.getElementById('branchSalmiyaBtn');
+      const kBtn = document.getElementById('branchKhaitanBtn');
+      if (branch === 'السالمية') {
+        sBtn.className = 'p-3 rounded-xl border text-right transition gold-foil-btn shadow-sm';
+        kBtn.className = 'p-3 rounded-xl border text-right transition bg-ivory-50 text-sapphire-950 border-champagne-500/25 hover:border-champagne-600';
+      } else {
+        kBtn.className = 'p-3 rounded-xl border text-right transition gold-foil-btn shadow-sm';
+        sBtn.className = 'p-3 rounded-xl border text-right transition bg-ivory-50 text-sapphire-950 border-champagne-500/25 hover:border-champagne-600';
+      }
+      document.getElementById('patientAddress').value = BRANCH_INFO[branch].address;
+      document.getElementById('branchAddressHint').textContent = `${BRANCH_INFO[branch].address} • ${BRANCH_INFO[branch].phone}`;
+      renderDoctors();
+      renderDays();
+      renderSlots();
+      updateSummary();
+    }
+
+    function selectDoctor(doctorName) {
+      state.selectedDoctor = doctorName;
+      state.selectedSlot = null;
+      renderDoctors();
+      renderDays();
+      renderSlots();
+      updateSummary();
+    }
+
+    function renderDoctors() {
+      const grid = document.getElementById('doctorsGrid');
+      if (!grid) return;
+      const docs = DOCTORS_BY_BRANCH[state.selectedBranch] || [];
+      grid.innerHTML = '';
+      docs.forEach(doc => {
+        const active = doc.name === state.selectedDoctor;
+        const btn = document.createElement('button');
+        btn.type = 'button';
+        btn.onclick = () => selectDoctor(doc.name);
+        btn.className = active
+          ? 'w-full p-2.5 rounded-xl border text-right transition gold-foil-btn shadow-sm'
+          : 'w-full p-2.5 rounded-xl border text-right transition bg-ivory-50 text-sapphire-950 border-champagne-500/25 hover:border-champagne-600';
+        btn.innerHTML = `<div class="font-extrabold text-xs">${escapeHtml(doc.name)}</div><div class="text-[10px] opacity-85 mt-0.5">${escapeHtml(doc.specialty)}</div>`;
+        grid.appendChild(btn);
+      });
+    }
+
+    function renderDays() {
+      const dates = getUpcomingDates(14);
+      const grid = document.getElementById('daysGrid');
+      grid.innerHTML = '';
+      if (!state.selectedDate) {
+        const firstOpen = dates.find(d => isDayOpen(d));
+        state.selectedDate = (firstOpen || dates[0]).iso;
+      }
+      dates.forEach(d => {
+        const open = isDayOpen(d);
+        const selected = d.iso === state.selectedDate;
+        const count = open ? getAvailableSlots(d.iso).length : 0;
+        const btn = document.createElement('button');
+        btn.type = 'button';
+        btn.disabled = !open;
+        btn.onclick = () => { state.selectedDate = d.iso; state.selectedSlot = null; renderDays(); renderSlots(); updateSummary(); };
+        btn.className = [
+          'rounded-xl p-2 text-right border transition flex flex-col justify-between gap-0.5',
+          !open ? 'bg-ivory-100/70 border-slate-200 text-slate-400 cursor-not-allowed'
+            : selected ? 'gold-foil-btn border-champagne-400 shadow-sm'
+            : 'bg-ivory-50 border-champagne-500/25 hover:border-champagne-600 text-sapphire-950'
+        ].join(' ');
+        btn.innerHTML = `<div class="flex items-center justify-between text-[10px] font-bold"><span>${d.dayName}</span><span>${d.dayNum} ${d.monthName.slice(0, 3)}</span></div><div class="text-[10px] font-semibold">${!open ? 'مغلق' : `${count} متاحة`}</div>`;
+        grid.appendChild(btn);
+      });
+    }
+
+    function renderSlots() {
+      const dates = getUpcomingDates(14);
+      const current = dates.find(d => d.iso === state.selectedDate);
+      const grid = document.getElementById('slotsGrid');
+      grid.innerHTML = '';
+      if (!current) return;
+      document.getElementById('selectedDateLabel').textContent = `${state.selectedDoctor} • ${current.dayName} ${current.dayNum} ${current.monthName}`;
+      if (!isDayOpen(current)) {
+        grid.innerHTML = '<div class="col-span-full text-xs text-slate-500 bg-ivory-50 border border-slate-200 rounded-xl p-3 text-center">مغلق</div>';
+        return;
+      }
+      const free = getAvailableSlots(current.iso);
+      if (!free.length) {
+        grid.innerHTML = '<div class="col-span-full text-xs text-champagne-600 bg-ivory-50 border border-champagne-500/30 rounded-xl p-3 text-center">لا توجد ساعات</div>';
+        return;
+      }
+      free.forEach(slot => {
+        const selected = state.selectedSlot === slot;
+        const btn = document.createElement('button');
+        btn.type = 'button';
+        btn.onclick = () => { state.selectedSlot = slot; renderSlots(); updateSummary(); };
+        btn.className = selected
+          ? 'py-2 px-2 rounded-xl border text-[11px] font-extrabold gold-foil-btn'
+          : 'py-2 px-2 rounded-xl border text-[11px] font-bold bg-ivory-50 border-champagne-500/30 text-sapphire-950 hover:border-champagne-600';
+        btn.textContent = formatSlotLabel(slot);
+        grid.appendChild(btn);
+      });
+    }
+
+    function updateSummary() {
+      const summary = document.getElementById('summaryText');
+      const submitBtn = document.getElementById('submitBtn');
+      if (!state.selectedDate || !state.selectedSlot) {
+        summary.textContent = `${state.selectedBranch} • ${state.selectedDoctor} • اختر اليوم والساعة`;
+        submitBtn.disabled = true;
+        return;
+      }
+      summary.textContent = `${state.selectedBranch} • ${state.selectedDoctor} • ${state.selectedDate} • ${formatSlotLabel(state.selectedSlot)}`;
+      submitBtn.disabled = false;
+    }
+
+    function submitBooking(e) {
+      e.preventDefault();
+      const name = document.getElementById('patientName').value.trim();
+      const phone = document.getElementById('patientPhone').value.trim();
+      const address = document.getElementById('patientAddress').value.trim();
+      if (!name || !phone || !address || !state.selectedDate || !state.selectedSlot) return;
+      if (isSlotBooked(state.selectedDate, state.selectedSlot) || isSlotDisabled(state.selectedDate, state.selectedSlot)) {
+        showToast('عذراً، تم حجز هذا الموعد للتو.');
+        state.selectedSlot = null;
+        renderAll();
+        return;
+      }
+      const code = `BA-${Math.floor(100 + Math.random() * 900)}`;
+      const maxSeq = state.bookings.reduce((m, b) => Math.max(m, b.seq || 0), 0);
+      state.bookings.push({ id: code, seq: maxSeq + 1, name, phone, branch: state.selectedBranch, doctor: state.selectedDoctor, address, date: state.selectedDate, slot: state.selectedSlot });
+      saveBookings();
+
+      document.getElementById('bookingForm').classList.add('hidden');
+      document.getElementById('receiptCard').classList.remove('hidden');
+      document.getElementById('receiptCode').textContent = code;
+      document.getElementById('receiptDetails').innerHTML = `
+        <div><strong>الاسم:</strong> ${escapeHtml(name)}</div>
+        <div><strong>الفرع:</strong> ${escapeHtml(state.selectedBranch)}</div>
+        <div><strong>الدكتور:</strong> ${escapeHtml(state.selectedDoctor)}</div>
+        <div><strong>العنوان:</strong> ${escapeHtml(address)}</div>
+        <div><strong>اليوم:</strong> ${getDayNameFromISO(state.selectedDate)} (${state.selectedDate})</div>
+        <div><strong>الساعة:</strong> ${formatSlotLabel(state.selectedSlot)}</div>
+      `;
+      state.selectedSlot = null;
+      renderAll();
+      showToast('تم تسجيل موعدك بنجاح');
+    }
+
+    function resetReceipt() {
+      document.getElementById('receiptCard').classList.add('hidden');
+      document.getElementById('bookingForm').classList.remove('hidden');
+      updateSummary();
+    }
+
+    function renderStaffQueue() {
+      document.getElementById('queueBadge').textContent = state.bookings.length;
+      const sortBy = document.getElementById('staffSortBy')?.value || 'TIME';
+      const branchFilter = document.getElementById('staffBranchFilter')?.value || 'ALL';
+      const query = (document.getElementById('staffSearch')?.value || '').trim().toLowerCase();
+
+      let list = [...state.bookings];
+      if (branchFilter !== 'ALL') list = list.filter(b => b.branch === branchFilter);
+      if (query) list = list.filter(b => b.name.toLowerCase().includes(query) || b.phone.toLowerCase().includes(query) || (b.doctor || '').toLowerCase().includes(query) || b.address.toLowerCase().includes(query));
+      list.sort((a, b) => sortBy === 'ORDER' ? (a.seq || 0) - (b.seq || 0) : (`${a.date}${a.slot}`).localeCompare(`${b.date}${b.slot}`));
+
+      document.getElementById('queueCountText').textContent = `عدد المراجعين: ${list.length}`;
+      const tbody = document.getElementById('staffQueueBody');
+      tbody.innerHTML = list.length ? '' : '<tr><td colspan="8" class="p-8 text-center text-slate-500 font-semibold">لا توجد مواعيد مطابقة.</td></tr>';
+      list.forEach((b, i) => {
+        const tr = document.createElement('tr');
+        tr.className = 'hover:bg-ivory-50';
+        tr.innerHTML = `
+          <td class="py-3.5 px-4 font-extrabold text-sapphire-950">${i + 1}</td>
+          <td class="py-3.5 px-4 font-bold text-sapphire-950">${escapeHtml(b.name)}</td>
+          <td class="py-3.5 px-4 font-semibold text-mintpearl-600">${escapeHtml(b.phone)}</td>
+          <td class="py-3.5 px-4"><span class="inline-block text-xs font-extrabold px-2 py-0.5 rounded-full bg-sapphire-950 text-champagne-300 mb-0.5">${escapeHtml(b.branch)}</span><div class="text-xs text-slate-600">${escapeHtml(b.address)}</div></td>
+          <td class="py-3.5 px-4 font-bold text-sapphire-900 whitespace-nowrap">${escapeHtml(b.doctor || '—')}</td>
+          <td class="py-3.5 px-4 font-semibold text-slate-800 whitespace-nowrap">${getDayNameFromISO(b.date)} (${b.date})</td>
+          <td class="py-3.5 px-4 font-extrabold text-sapphire-950 whitespace-nowrap">${formatSlotLabel(b.slot)}</td>
+          <td class="py-3.5 px-4 no-print"><button type="button" onclick="cancelBooking('${b.id}')" class="text-xs font-bold text-rose-700 bg-rose-50 hover:bg-rose-100 px-3 py-1.5 rounded-lg">حذف</button></td>
+        `;
+        tbody.appendChild(tr);
+      });
+    }
+
+    function cancelBooking(id) {
+      state.bookings = state.bookings.filter(b => b.id !== id);
+      saveBookings();
+      renderAll();
+      showToast('تم حذف الموعد');
+    }
+
+    function downloadFile(content, filename, mime) {
+      const blob = new Blob([content], { type: mime });
+      const url = URL.createObjectURL(blob);
+      const a = document.createElement('a');
+      a.href = url;
+      a.download = filename;
+      a.click();
+      URL.revokeObjectURL(url);
+    }
+
+    function exportCSV() {
+      const headers = ['الترتيب', 'الاسم', 'الهاتف', 'الفرع', 'الدكتور', 'العنوان', 'التاريخ', 'الساعة'];
+      const rows = [...state.bookings]
+        .sort((a, b) => (`${a.date}${a.slot}`).localeCompare(`${b.date}${b.slot}`))
+        .map((b, i) => [i + 1, b.name, b.phone, b.branch, b.doctor || '', b.address, b.date, b.slot]);
+      const csv = '\uFEFF' + [headers, ...rows].map(r => r.map(v => `"${String(v).replace(/"/g, '""')}"`).join(',')).join('\n');
+      downloadFile(csv, `bayt-al-asnan-appointments-${formatISO(new Date())}.csv`, 'text/csv;charset=utf-8;');
+      showToast('تم تصدير ملف CSV لجوجل شيت وإكسل');
+    }
+
+    function exportJSON() {
+      const payload = JSON.stringify({ exportedAt: new Date().toISOString(), bookings: state.bookings, settings: state.settings }, null, 2);
+      downloadFile(payload, `bayt-al-asnan-backup-${formatISO(new Date())}.json`, 'application/json');
+      showToast('تم حفظ نسخة احتياطية JSON');
+    }
+
+    function importJSON(e) {
+      const file = e.target.files?.[0];
+      if (!file) return;
+      const reader = new FileReader();
+      reader.onload = () => {
+        try {
+          const parsed = JSON.parse(reader.result);
+          if (!Array.isArray(parsed.bookings)) throw new Error('Invalid format');
+          state.bookings = parsed.bookings;
+          if (parsed.settings) state.settings = parsed.settings;
+          saveBookings();
+          saveSettings();
+          renderAll();
+          showToast('تم استيراد النسخة الاحتياطية بنجاح');
+        } catch {
+          showToast('ملف JSON غير صالح');
+        }
+      };
+      reader.readAsText(file);
+      e.target.value = '';
+    }
+
+    function openManageModal() {
+      document.getElementById('manageBranchSelect').value = state.selectedBranch;
+      const select = document.getElementById('manageDateSelect');
+      select.innerHTML = '';
+      getUpcomingDates(14).forEach(d => {
+        const opt = document.createElement('option');
+        opt.value = d.iso;
+        opt.textContent = `${d.dayName} ${d.dayNum} ${d.monthName} (${d.iso})`;
+        if (d.iso === state.selectedDate) opt.selected = true;
+        select.appendChild(opt);
+      });
+      renderManageSlots();
+      document.getElementById('manageModal').classList.remove('hidden');
+    }
+
+    function closeManageModal() { document.getElementById('manageModal').classList.add('hidden'); renderAll(); }
+
+    function renderManageSlots() {
+      const branch = document.getElementById('manageBranchSelect').value;
+      const iso = document.getElementById('manageDateSelect').value;
+      const dateObj = getUpcomingDates(14).find(d => d.iso === iso);
+      if (!dateObj) return;
+      const open = isDayOpen(dateObj, branch);
+      const toggleBtn = document.getElementById('toggleDayBtn');
+      toggleBtn.textContent = open ? 'مفتوح (اضغط للإغلاق)' : 'مغلق (اضغط للفتح)';
+      toggleBtn.className = open ? 'px-4 py-1.5 rounded-lg text-xs font-extrabold bg-mintpearl-600 text-white' : 'px-4 py-1.5 rounded-lg text-xs font-extrabold bg-slate-700 text-white';
+
+      const grid = document.getElementById('manageSlotsGrid');
+      grid.innerHTML = '';
+      DEFAULT_SLOTS.forEach(slot => {
+        const disabled = isSlotDisabled(iso, slot, branch);
+        const booked = isSlotBooked(iso, slot, branch);
+        const btn = document.createElement('button');
+        btn.type = 'button';
+        btn.disabled = booked;
+        btn.onclick = () => {
+          state.settings.disabledSlots[branch] = state.settings.disabledSlots[branch] || {};
+          state.settings.disabledSlots[branch][iso] = state.settings.disabledSlots[branch][iso] || {};
+          state.settings.disabledSlots[branch][iso][slot] = !disabled;
+          saveSettings();
+          renderManageSlots();
+        };
+        btn.className = booked ? 'py-2 px-3 rounded-xl border text-xs font-bold bg-amber-50 border-amber-200 text-amber-800 cursor-not-allowed'
+          : disabled ? 'py-2 px-3 rounded-xl border text-xs font-bold bg-rose-50 border-rose-200 text-rose-700'
+          : 'py-2 px-3 rounded-xl border text-xs font-bold bg-mintpearl-100 border-mintpearl-500/30 text-mintpearl-600';
+        btn.textContent = booked ? `${formatSlotLabel(slot)} (محجوز)` : disabled ? `${formatSlotLabel(slot)} (مغلق)` : `${formatSlotLabel(slot)} (متاح)`;
+        grid.appendChild(btn);
+      });
+    }
+
+    function toggleSelectedDay() {
+      const branch = document.getElementById('manageBranchSelect').value;
+      const iso = document.getElementById('manageDateSelect').value;
+      const dateObj = getUpcomingDates(14).find(d => d.iso === iso);
+      if (!dateObj) return;
+      state.settings.closedDays[branch] = state.settings.closedDays[branch] || {};
+      state.settings.closedDays[branch][iso] = isDayOpen(dateObj, branch);
+      saveSettings();
+      renderManageSlots();
+    }
+
+    function openGithubModal() { document.getElementById('githubModal').classList.remove('hidden'); }
+    function closeGithubModal() { document.getElementById('githubModal').classList.add('hidden'); }
+    function openTipsDrawer(category) {
+      if (category && TIPS_DATA[category]) {
+        state.tipsCategory = category;
+        state.tipsIndex = 0;
+      }
+      renderTipsDrawer();
+      document.getElementById('tipsDrawer').classList.remove('hidden');
+    }
+    function closeTipsDrawer() { document.getElementById('tipsDrawer').classList.add('hidden'); }
+    function handleTipsBackdropClick(e) { if (e.target.id === 'tipsDrawer') closeTipsDrawer(); }
+    function setTipsCategory(category) {
+      if (!TIPS_DATA[category]) return;
+      state.tipsCategory = category;
+      state.tipsIndex = 0;
+      renderTipsDrawer();
+    }
+    function stepTip(delta) {
+      const items = TIPS_DATA[state.tipsCategory]?.items || [];
+      if (!items.length) return;
+      state.tipsIndex = (state.tipsIndex + delta + items.length) % items.length;
+      renderTipsDrawer();
+    }
+    function renderTipsDrawer() {
+      const catKey = state.tipsCategory;
+      const cat = TIPS_DATA[catKey] || TIPS_DATA.brushing;
+      const items = cat.items;
+      const idx = Math.min(state.tipsIndex, items.length - 1);
+      const active = items[idx];
+
+      ['brushing', 'ortho', 'aftercare'].forEach(key => {
+        const tab = document.getElementById(`tipsTab-${key}`);
+        if (!tab) return;
+        tab.className = key === catKey
+          ? 'py-2 px-2 rounded-xl text-[11px] font-extrabold transition gold-foil-btn'
+          : 'py-2 px-2 rounded-xl text-[11px] font-extrabold transition text-sapphire-900 hover:bg-white';
+      });
+
+      document.getElementById('tipsCategoryLabel').textContent = cat.label;
+      document.getElementById('tipsCounter').textContent = `${idx + 1} / ${items.length}`;
+      document.getElementById('activeTipTitle').textContent = `${active.icon} ${active.title}`;
+      document.getElementById('activeTipBody').textContent = active.body;
+
+      const listEl = document.getElementById('tipsCardsList');
+      listEl.innerHTML = items.map((item, i) => `
+        <button type="button" onclick="state.tipsIndex=${i};renderTipsDrawer();"
+          class="w-full text-right rounded-2xl border p-4 space-y-1 transition ${i === idx ? 'bg-mintpearl-100 border-mintpearl-500/40' : 'bg-white border-champagne-500/25 hover:border-champagne-600'}">
+          <div class="font-extrabold text-sapphire-950">${item.icon} ${escapeHtml(item.title)}</div>
+          <p class="text-xs text-slate-600 leading-relaxed">${escapeHtml(item.body)}</p>
+        </button>
+      `).join('');
+    }
+    function copyReadme() {
+      const text = document.getElementById('readmePreview').textContent;
+      const ta = document.createElement('textarea');
+      ta.value = text;
+      document.body.appendChild(ta);
+      ta.select();
+      document.execCommand('copy');
+      document.body.removeChild(ta);
+      showToast('تم نسخ README.md');
+    }
+
+    function escapeHtml(str) {
+      return String(str).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;');
+    }
+
+    let toastTimer = null;
+    function showToast(msg) {
+      const toast = document.getElementById('toast');
+      document.getElementById('toastText').textContent = msg;
+      toast.classList.remove('hidden');
+      clearTimeout(toastTimer);
+      toastTimer = setTimeout(hideToast, 3500);
+    }
+    function hideToast() { document.getElementById('toast').classList.add('hidden'); }
+
+    function renderAll() {
+      renderDoctors();
+      renderDays();
+      renderSlots();
+      updateSummary();
+      renderStaffQueue();
+    }
+
+    window.addEventListener('DOMContentLoaded', () => {
+      loadState();
+      state.activeView = 'gate';
+      syncShell();
+      selectBranch(state.selectedBranch);
+      renderAll();
+    });
+  </script>
+</body>
+</html>
