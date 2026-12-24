@@ -1,42 +1,87 @@
-<!-- ... existing code ... -->
-    /* 3D-styled running cartoon dentist along bottom edge (right <-> left) */
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>بيت الأسنان | Bayt Al-Asnan — حجز المواعيد</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;800;900&display=swap" rel="stylesheet" />
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          fontFamily: {
+            cairo: ['Cairo', 'sans-serif'],
+          },
+          colors: {
+            ivory: { 50: '#fbf9f5', 100: '#f5f0e6' },
+            champagne: { 300: '#e8cfa0', 400: '#d9b36c', 500: '#c89d54', 600: '#a67b34' },
+            sapphire: { 900: '#0f2544', 950: '#081529' },
+            mint: { 100: '#e6f6f2', 500: '#2a9d8f' },
+          },
+        },
+      },
+    };
+  </script>
+  <style>
+    * { box-sizing: border-box; }
+    body {
+      font-family: 'Cairo', sans-serif;
+      margin: 0;
+      background:
+        radial-gradient(circle at 15% 15%, rgba(217, 179, 108, 0.16), transparent 42%),
+        radial-gradient(circle at 85% 80%, rgba(42, 157, 143, 0.14), transparent 45%),
+        linear-gradient(160deg, #fbf9f5 0%, #f3ede2 55%, #e8eff7 100%);
+      color: #081529;
+      overflow-x: hidden;
+    }
+    .crest-shadow {
+      box-shadow: 0 24px 60px -18px rgba(8, 21, 41, 0.25), 0 0 0 1px rgba(200, 157, 84, 0.28);
+    }
+    .gold-btn {
+      background: linear-gradient(135deg, #081529 0%, #122c52 55%, #081529 100%);
+      color: #f4dfae;
+      border: 1px solid rgba(217, 179, 108, 0.65);
+    }
+    .gold-btn:hover {
+      background: linear-gradient(135deg, #122c52 0%, #081529 100%);
+      box-shadow: 0 10px 24px -8px rgba(8, 21, 41, 0.45);
+    }
+    .bg-decor { pointer-events: none; user-select: none; }
+    @keyframes floatSpark {
+      0%, 100% { transform: translateY(0px) scale(1); opacity: 0.35; }
+      50% { transform: translateY(-12px) scale(1.12); opacity: 0.7; }
+    }
+    .spark { position: fixed; border-radius: 9999px; background: radial-gradient(circle, #d9b36c, transparent 70%); animation: floatSpark 5s ease-in-out infinite; }
+
+    /* 3D-styled running cartoon dentist along bottom edge */
     @keyframes dentistRun3D {
       0% {
-        left: calc(100% - 126px);
+        left: calc(100% - 122px);
         transform: perspective(700px) rotateY(-8deg) scaleX(1) translateY(0px);
       }
-      12.5% {
-        transform: perspective(700px) rotateY(4deg) scaleX(1) translateY(-5px);
-      }
-      25% {
-        transform: perspective(700px) rotateY(-4deg) scaleX(1) translateY(0px);
-      }
-      37.5% {
-        transform: perspective(700px) rotateY(6deg) scaleX(1) translateY(-5px);
-      }
+      12.5% { transform: perspective(700px) rotateY(4deg) scaleX(1) translateY(-5px); }
+      25% { transform: perspective(700px) rotateY(-4deg) scaleX(1) translateY(0px); }
+      37.5% { transform: perspective(700px) rotateY(6deg) scaleX(1) translateY(-5px); }
       49.9% {
-        left: 16px;
+        left: 14px;
         transform: perspective(700px) rotateY(8deg) scaleX(1) translateY(0px);
       }
       50% {
-        left: 16px;
+        left: 14px;
         transform: perspective(700px) rotateY(-8deg) scaleX(-1) translateY(0px);
       }
-      62.5% {
-        transform: perspective(700px) rotateY(4deg) scaleX(-1) translateY(-5px);
-      }
-      75% {
-        transform: perspective(700px) rotateY(-4deg) scaleX(-1) translateY(0px);
-      }
-      87.5% {
-        transform: perspective(700px) rotateY(6deg) scaleX(-1) translateY(-5px);
-      }
+      62.5% { transform: perspective(700px) rotateY(4deg) scaleX(-1) translateY(-5px); }
+      75% { transform: perspective(700px) rotateY(-4deg) scaleX(-1) translateY(0px); }
+      87.5% { transform: perspective(700px) rotateY(6deg) scaleX(-1) translateY(-5px); }
       99.9% {
-        left: calc(100% - 126px);
+        left: calc(100% - 122px);
         transform: perspective(700px) rotateY(8deg) scaleX(-1) translateY(0px);
       }
       100% {
-        left: calc(100% - 126px);
+        left: calc(100% - 122px);
         transform: perspective(700px) rotateY(-8deg) scaleX(1) translateY(0px);
       }
     }
@@ -49,112 +94,772 @@
       50% { transform: rotate(-24deg); }
     }
     @keyframes mirrorGlint3D {
-      0%, 100% { transform: rotate(-32deg) scale(1); }
-      50% { transform: rotate(-22deg) scale(1.08); }
+      0%, 100% { transform: rotate(-10deg) scale(1); }
+      50% { transform: rotate(8deg) scale(1.08); }
     }
     .dentist-runner {
       position: fixed;
       bottom: 8px;
       z-index: 40;
-      width: 114px;
-      height: 114px;
+      width: 112px;
+      height: 112px;
       cursor: pointer;
       transform-style: preserve-3d;
       animation: dentistRun3D 18s linear infinite;
-      filter: drop-shadow(0 14px 22px rgba(8, 21, 41, 0.34)) drop-shadow(0 4px 8px rgba(200, 157, 84, 0.25));
-      transition: filter 0.2s ease;
+      filter: drop-shadow(0 14px 20px rgba(8, 21, 41, 0.32));
     }
     .dentist-runner:hover {
       animation-play-state: paused;
-      filter: drop-shadow(0 18px 28px rgba(8, 21, 41, 0.42)) drop-shadow(0 0 14px rgba(217, 179, 108, 0.65));
+      filter: drop-shadow(0 18px 26px rgba(8, 21, 41, 0.42)) drop-shadow(0 0 12px rgba(217, 179, 108, 0.65));
     }
-    .leg-a { transform-origin: 46px 76px; animation: legStepA 0.34s ease-in-out infinite; }
-    .leg-b { transform-origin: 58px 76px; animation: legStepB 0.34s ease-in-out infinite; }
-    .mirror-3d { transform-origin: 96px 34px; animation: mirrorGlint3D 1.8s ease-in-out infinite; }
-<!-- ... existing code ... -->
-  <!-- 3D RUNNING CARTOON DENTIST (BOTTOM EDGE RIGHT <-> LEFT) -->
-  <button type="button" onclick="openTipsModal();" aria-label="دكتور الأسنان ثري دي - نصائح" title="اضغط للحصول على نصيحة للأسنان"
-    class="dentist-runner no-print bg-transparent border-0 p-0">
+    .leg-a { transform-origin: 47px 76px; animation: legStepA 0.34s ease-in-out infinite; }
+    .leg-b { transform-origin: 61px 76px; animation: legStepB 0.34s ease-in-out infinite; }
+    .mirror-3d { transform-origin: 94px 36px; animation: mirrorGlint3D 1.8s ease-in-out infinite; }
+
+    @media print {
+      .no-print { display: none !important; }
+      body { background: #fff !important; }
+    }
+  </style>
+</head>
+<body class="min-h-screen flex flex-col relative">
+  <!-- Subtle ambient sparkles -->
+  <div class="bg-decor fixed inset-0 z-0 overflow-hidden" aria-hidden="true">
+    <span class="spark w-44 h-44 top-8 right-10" style="animation-delay:0s;"></span>
+    <span class="spark w-56 h-56 bottom-24 left-8" style="animation-delay:1.8s;"></span>
+    <span class="spark w-32 h-32 top-1/2 left-1/3" style="animation-delay:3.1s;"></span>
+  </div>
+
+  <!-- Toast notification -->
+  <div id="toast" class="no-print fixed top-5 left-1/2 -translate-x-1/2 z-50 hidden px-5 py-3 rounded-2xl bg-sapphire-950 text-champagne-300 border border-champagne-400/50 text-sm font-bold shadow-2xl"></div>
+
+  <!-- STEP 1: CENTERED ENTRY GATE -->
+  <section id="step-1" class="relative z-20 min-h-dvh w-full flex items-center justify-center px-4 py-8">
+    <div class="w-full max-w-md mx-auto rounded-[2rem] bg-ivory-50/95 backdrop-blur-xl border border-champagne-400/50 p-7 sm:p-9 crest-shadow space-y-6">
+      <!-- Right: house-frame molar crest | Left: Arabic & English name -->
+      <div class="flex items-center justify-between gap-4">
+        <div class="text-right">
+          <h1 class="text-2xl font-black text-sapphire-950 leading-tight">بيت الأسنان</h1>
+          <p class="text-xs font-extrabold tracking-[0.18em] text-champagne-600 uppercase">BAYT AL-ASNAN</p>
+        </div>
+        <svg class="w-16 h-16 shrink-0" viewBox="0 0 120 120" fill="none" aria-hidden="true">
+          <path d="M60 12L104 46V94C104 101.7 97.7 108 90 108H30C22.3 108 16 101.7 16 94V46L60 12Z" stroke="#c89d54" stroke-width="4" />
+          <path d="M44 43C50 40 70 40 76 43C83 47 83 61 78 73C75 80 73 94 68 94C64 94 63 77 60 77C57 77 56 94 52 94C47 94 45 80 42 73C37 61 37 47 44 43Z" fill="#081529" stroke="#d9b36c" stroke-width="2.5" />
+        </svg>
+      </div>
+
+      <form id="gateForm" novalidate class="space-y-4 text-right">
+        <div>
+          <label for="gateName" class="block text-xs font-extrabold text-sapphire-900 mb-1.5">الاسم</label>
+          <input id="gateName" type="text" required placeholder="اكتب اسمك الكامل"
+            class="w-full rounded-2xl bg-white border border-champagne-500/40 px-4 py-3 text-sm font-semibold text-sapphire-950 focus:outline-none focus:border-champagne-600 focus:ring-2 focus:ring-champagne-400/30" />
+        </div>
+        <div>
+          <label for="gatePhone" class="block text-xs font-extrabold text-sapphire-900 mb-1.5">الرقم</label>
+          <input id="gatePhone" type="tel" required placeholder="مثال: 99001122"
+            class="w-full rounded-2xl bg-white border border-champagne-500/40 px-4 py-3 text-sm font-semibold text-sapphire-950 focus:outline-none focus:border-champagne-600 focus:ring-2 focus:ring-champagne-400/30" />
+        </div>
+        <p id="gateError" class="hidden rounded-xl bg-rose-50 border border-rose-200 px-3.5 py-2 text-xs font-bold text-rose-700"></p>
+        <button id="gateSubmitBtn" type="submit" class="w-full py-3.5 rounded-2xl gold-btn font-extrabold text-sm transition cursor-pointer">
+          متابعة لحجز الموعد ←
+        </button>
+      </form>
+
+      <div class="text-center pt-1">
+        <button type="button" onclick="openPinModal()" class="text-xs font-bold text-sapphire-900/75 hover:text-champagne-600 underline underline-offset-4 cursor-pointer">
+          دخول الإدارة (PIN: 2026)
+        </button>
+      </div>
+    </div>
+  </section>
+
+  <!-- HEADER (STEP 2 & STEP 3) -->
+  <header id="appHeader" class="hidden sticky top-0 z-30 bg-ivory-50/90 backdrop-blur-md border-b border-champagne-500/30 no-print">
+    <div class="max-w-6xl mx-auto px-4 sm:px-6 py-3.5 flex flex-wrap items-center justify-between gap-3">
+      <div class="flex items-center gap-3">
+        <svg class="w-11 h-11 shrink-0" viewBox="0 0 120 120" fill="none" aria-hidden="true">
+          <path d="M60 12L104 46V94C104 101.7 97.7 108 90 108H30C22.3 108 16 101.7 16 94V46L60 12Z" stroke="#c89d54" stroke-width="5" />
+          <path d="M44 43C50 40 70 40 76 43C83 47 83 61 78 73C75 80 73 94 68 94C64 94 63 77 60 77C57 77 56 94 52 94C47 94 45 80 42 73C37 61 37 47 44 43Z" fill="#081529" stroke="#d9b36c" stroke-width="3" />
+        </svg>
+        <div>
+          <div class="text-base font-black text-sapphire-950 leading-none">بيت الأسنان</div>
+          <div class="text-[10px] font-bold tracking-[0.16em] text-champagne-600 uppercase mt-1">BAYT AL-ASNAN • KUWAIT</div>
+        </div>
+      </div>
+
+      <div class="flex items-center gap-2">
+        <button type="button" onclick="goToStep(2)" class="px-3.5 py-2 rounded-xl text-xs font-extrabold border border-champagne-500/40 bg-white text-sapphire-950 hover:bg-ivory-100 cursor-pointer">
+          حجز موعد
+        </button>
+        <button type="button" onclick="openTipsModal()" class="px-3.5 py-2 rounded-xl text-xs font-extrabold border border-mint-500/40 bg-mint-100 text-sapphire-950 hover:opacity-90 cursor-pointer">
+          نصائح الأسنان
+        </button>
+        <button type="button" onclick="openPinModal()" class="px-3.5 py-2 rounded-xl text-xs font-extrabold gold-btn cursor-pointer">
+          إدارة المواعيد
+        </button>
+        <button id="logoutBtn" type="button" onclick="logoutStaff()" class="hidden px-3 py-2 rounded-xl text-xs font-extrabold bg-rose-50 text-rose-700 border border-rose-200 cursor-pointer">
+          خروج
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <!-- MAIN CONTENT -->
+  <main id="appMain" class="hidden relative z-20 flex-1 max-w-6xl w-full mx-auto px-4 sm:px-6 py-7 pb-32">
+    <!-- STEP 2: BOOKING -->
+    <section id="step-2" class="hidden space-y-6">
+      <div class="rounded-3xl bg-ivory-50/95 border border-champagne-400/40 p-6 crest-shadow flex flex-wrap items-center justify-between gap-4">
+        <div>
+          <p class="text-xs font-bold text-champagne-600">مرحباً بك في بيت الأسنان</p>
+          <h2 id="welcomePatient" class="text-xl sm:text-2xl font-black text-sapphire-950 mt-0.5">اختر تفاصيل موعدك</h2>
+        </div>
+        <button type="button" onclick="goToStep(1)" class="px-4 py-2 rounded-xl text-xs font-extrabold border border-champagne-500/40 bg-white text-sapphire-950 cursor-pointer">
+          ← تعديل الاسم والرقم
+        </button>
+      </div>
+
+      <!-- 4 Side-by-side selection cards -->
+      <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
+        <!-- 1. Branch -->
+        <div class="rounded-2xl bg-white/95 border border-champagne-500/35 p-4 space-y-2.5 shadow-sm">
+          <div class="text-xs font-extrabold text-champagne-600">1. الفرع</div>
+          <div class="grid grid-cols-2 gap-2">
+            <button type="button" data-branch="salmiya" onclick="selectBranch('salmiya')" class="branch-btn py-2.5 px-2 rounded-xl text-xs font-extrabold border cursor-pointer">السالمية</button>
+            <button type="button" data-branch="khaitan" onclick="selectBranch('khaitan')" class="branch-btn py-2.5 px-2 rounded-xl text-xs font-extrabold border cursor-pointer">خيطان</button>
+          </div>
+          <p id="branchAddressText" class="text-[11px] font-semibold text-slate-600"></p>
+        </div>
+
+        <!-- 2. Doctor -->
+        <div class="rounded-2xl bg-white/95 border border-champagne-500/35 p-4 space-y-2.5 shadow-sm">
+          <label for="doctorSelect" class="block text-xs font-extrabold text-champagne-600">2. الدكتور</label>
+          <select id="doctorSelect" onchange="onDoctorChange()" class="w-full rounded-xl border border-champagne-500/40 bg-ivory-50 px-3 py-2.5 text-xs font-bold text-sapphire-950 focus:outline-none"></select>
+          <p id="doctorSpecialtyText" class="text-[11px] font-semibold text-slate-600"></p>
+        </div>
+
+        <!-- 3. Day -->
+        <div class="rounded-2xl bg-white/95 border border-champagne-500/35 p-4 space-y-2.5 shadow-sm">
+          <label for="daySelect" class="block text-xs font-extrabold text-champagne-600">3. اليوم / الموعد</label>
+          <select id="daySelect" onchange="onDayChange()" class="w-full rounded-xl border border-champagne-500/40 bg-ivory-50 px-3 py-2.5 text-xs font-bold text-sapphire-950 focus:outline-none"></select>
+          <p id="dayHintText" class="text-[11px] font-semibold text-slate-600"></p>
+        </div>
+
+        <!-- 4. Time slot -->
+        <div class="rounded-2xl bg-white/95 border border-champagne-500/35 p-4 space-y-2.5 shadow-sm">
+          <div class="text-xs font-extrabold text-champagne-600">4. الساعة</div>
+          <div id="slotsGrid" class="grid grid-cols-2 gap-1.5"></div>
+        </div>
+      </div>
+
+      <!-- Confirm booking bar -->
+      <div class="rounded-3xl bg-sapphire-950 text-ivory-50 p-6 flex flex-wrap items-center justify-between gap-4 border border-champagne-400/40">
+        <div class="space-y-1 text-sm">
+          <div class="font-black text-champagne-300">ملخص الحجز المختار</div>
+          <div id="bookingSummary" class="text-xs text-ivory-100/90">اختر الفرع والدكتور واليوم والساعة لإتمام الحجز.</div>
+        </div>
+        <button type="button" onclick="confirmBooking()" class="px-7 py-3.5 rounded-2xl bg-champagne-400 text-sapphire-950 font-black text-sm hover:bg-champagne-300 transition cursor-pointer">
+          تأكيد وحفظ الموعد ✓
+        </button>
+      </div>
+
+      <!-- Last booking receipt -->
+      <div id="receiptCard" class="hidden rounded-3xl bg-white border border-champagne-500/40 p-6 space-y-2 shadow-sm">
+        <div class="flex items-center justify-between">
+          <h3 class="text-base font-black text-sapphire-950">تم تأكيد موعدك بنجاح</h3>
+          <button type="button" onclick="window.print()" class="no-print px-3.5 py-1.5 rounded-xl text-xs font-extrabold border border-champagne-500/40 cursor-pointer">طباعة</button>
+        </div>
+        <p id="receiptDetails" class="text-sm font-semibold text-slate-700"></p>
+      </div>
+    </section>
+
+    <!-- STEP 3: OWNER QUEUE & SCHEDULE MANAGEMENT (PIN 2026) -->
+    <section id="step-3" class="hidden space-y-6">
+      <div class="rounded-3xl bg-sapphire-950 text-ivory-50 p-6 flex flex-wrap items-center justify-between gap-4 border border-champagne-400/40">
+        <div>
+          <p class="text-xs font-bold text-champagne-300">لوحة الإدارة الخاصة</p>
+          <h2 class="text-xl sm:text-2xl font-black">قائمة المراجعين وإدارة الجدول</h2>
+        </div>
+        <div class="flex flex-wrap items-center gap-2 no-print">
+          <button type="button" onclick="exportCSV()" class="px-4 py-2 rounded-xl text-xs font-extrabold bg-champagne-400 text-sapphire-950 cursor-pointer">تصدير CSV</button>
+          <button type="button" onclick="exportJSON()" class="px-4 py-2 rounded-xl text-xs font-extrabold bg-white/10 text-ivory-50 border border-champagne-400/40 cursor-pointer">نسخة JSON</button>
+          <label class="px-4 py-2 rounded-xl text-xs font-extrabold bg-white/10 text-ivory-50 border border-champagne-400/40 cursor-pointer">
+            استيراد JSON
+            <input type="file" accept=".json,application/json" onchange="importJSON(event)" class="hidden" />
+          </label>
+        </div>
+      </div>
+
+      <!-- Editable Clinic Settings (Branches, Doctors, Days, Slots, Webhook) -->
+      <div class="rounded-3xl bg-white border border-champagne-500/40 p-6 space-y-4 shadow-sm">
+        <h3 class="text-base font-black text-sapphire-950">تعديل بيانات العيادة والأطباء والمواعيد المتاحة</h3>
+        <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+          <div>
+            <label for="cfgSalmiyaAddr" class="block text-xs font-extrabold text-sapphire-900 mb-1">عنوان فرع السالمية</label>
+            <input id="cfgSalmiyaAddr" type="text" class="w-full rounded-xl border border-slate-300 px-3 py-2 text-xs font-semibold" />
+          </div>
+          <div>
+            <label for="cfgKhaitanAddr" class="block text-xs font-extrabold text-sapphire-900 mb-1">عنوان فرع خيطان</label>
+            <input id="cfgKhaitanAddr" type="text" class="w-full rounded-xl border border-slate-300 px-3 py-2 text-xs font-semibold" />
+          </div>
+          <div>
+            <label for="cfgDoctors" class="block text-xs font-extrabold text-sapphire-900 mb-1">الأطباء (الاسم | التخصص — كل طبيب بسطر)</label>
+            <textarea id="cfgDoctors" rows="3" class="w-full rounded-xl border border-slate-300 px-3 py-2 text-xs font-semibold"></textarea>
+          </div>
+          <div>
+            <label for="cfgSlots" class="block text-xs font-extrabold text-sapphire-900 mb-1">الساعات المتاحة (مفصولة بفاصلة)</label>
+            <input id="cfgSlots" type="text" class="w-full rounded-xl border border-slate-300 px-3 py-2 text-xs font-semibold" />
+            <label for="cfgWebhook" class="block text-xs font-extrabold text-sapphire-900 mt-3 mb-1">رابط Google Apps Script Webhook (اختياري)</label>
+            <input id="cfgWebhook" type="url" placeholder="https://script.google.com/macros/s/.../exec" class="w-full rounded-xl border border-slate-300 px-3 py-2 text-xs font-semibold" />
+          </div>
+        </div>
+        <button type="button" onclick="saveSettingsFromUI()" class="px-5 py-2.5 rounded-xl gold-btn text-xs font-extrabold cursor-pointer">
+          حفظ إعدادات العيادة
+        </button>
+      </div>
+
+      <!-- Bookings Queue Table -->
+      <div class="rounded-3xl bg-white border border-champagne-500/40 overflow-hidden shadow-sm">
+        <div class="p-5 border-b border-slate-100 flex items-center justify-between">
+          <h3 class="text-base font-black text-sapphire-950">ترتيب المراجعين (<span id="bookingsCount">0</span>)</h3>
+        </div>
+        <div class="overflow-x-auto">
+          <table class="w-full text-right text-xs sm:text-sm">
+            <thead class="bg-ivory-100 text-sapphire-950 font-extrabold">
+              <tr>
+                <th class="py-3 px-4">#</th>
+                <th class="py-3 px-4">الاسم</th>
+                <th class="py-3 px-4">الرقم</th>
+                <th class="py-3 px-4">الفرع</th>
+                <th class="py-3 px-4">الدكتور</th>
+                <th class="py-3 px-4">اليوم</th>
+                <th class="py-3 px-4">الساعة</th>
+                <th class="py-3 px-4 no-print">إجراء</th>
+              </tr>
+            </thead>
+            <tbody id="bookingsTbody" class="divide-y divide-slate-100"></tbody>
+          </table>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- 3D RUNNING CARTOON DENTIST (STEP 2) -->
+  <button id="dentistRunnerBtn" type="button" onclick="openTipsModal()" aria-label="دكتور الأسنان ثري دي - نصائح"
+    class="dentist-runner hidden no-print bg-transparent border-0 p-0">
     <svg viewBox="0 0 120 116" class="w-full h-full" fill="none">
       <defs>
-        <radialGradient id="dentistFloorShadow3D" cx="50%" cy="50%" r="50%">
+        <radialGradient id="shadow3D" cx="50%" cy="50%" r="50%">
           <stop offset="0%" stop-color="#081529" stop-opacity="0.45" />
           <stop offset="100%" stop-color="#081529" stop-opacity="0" />
         </radialGradient>
-        <linearGradient id="coatGrad3D" x1="28" y1="45" x2="80" y2="84" gradientUnits="userSpaceOnUse">
+        <linearGradient id="coat3D" x1="28" y1="45" x2="80" y2="84" gradientUnits="userSpaceOnUse">
           <stop offset="0%" stop-color="#ffffff" />
-          <stop offset="55%" stop-color="#f1f5f9" />
+          <stop offset="60%" stop-color="#f1f5f9" />
           <stop offset="100%" stop-color="#cbd5e1" />
         </linearGradient>
-        <radialGradient id="faceGrad3D" cx="38%" cy="32%" r="65%">
+        <radialGradient id="face3D" cx="38%" cy="32%" r="65%">
           <stop offset="0%" stop-color="#fff1e2" />
           <stop offset="65%" stop-color="#ffd5b0" />
           <stop offset="100%" stop-color="#e5ad82" />
         </radialGradient>
-        <linearGradient id="gold3D" x1="0" y1="0" x2="1" y2="1">
+        <linearGradient id="goldGrad" x1="0" y1="0" x2="1" y2="1">
           <stop offset="0%" stop-color="#f5dfab" />
-          <stop offset="50%" stop-color="#c89d54" />
+          <stop offset="55%" stop-color="#c89d54" />
           <stop offset="100%" stop-color="#8d6523" />
         </linearGradient>
-        <linearGradient id="mirrorGlass3D" x1="0" y1="0" x2="1" y2="1">
+        <linearGradient id="mirrorGrad" x1="0" y1="0" x2="1" y2="1">
           <stop offset="0%" stop-color="#ffffff" />
-          <stop offset="50%" stop-color="#bae6fd" />
+          <stop offset="55%" stop-color="#bae6fd" />
           <stop offset="100%" stop-color="#38bdf8" />
         </linearGradient>
-        <linearGradient id="trousersGrad3D" x1="0" y1="0" x2="0" y2="1">
-          <stop offset="0%" stop-color="#1e3a5f" />
-          <stop offset="100%" stop-color="#081529" />
-        </linearGradient>
       </defs>
-
-      <!-- Grounded 3D contact shadow -->
-      <ellipse cx="56" cy="105" rx="34" ry="7" fill="url(#dentistFloorShadow3D)" />
-
-      <!-- Legs running with 3D shading -->
+      <ellipse cx="56" cy="105" rx="34" ry="7" fill="url(#shadow3D)" />
       <g class="leg-a">
-        <rect x="42" y="75" width="10" height="24" rx="5" fill="url(#trousersGrad3D)" />
-        <ellipse cx="47" cy="99" rx="9.5" ry="4.8" fill="url(#gold3D)" stroke="#081529" stroke-width="1.2" />
-        <ellipse cx="45" cy="97.5" rx="4" ry="1.5" fill="#fff7dc" opacity="0.7" />
+        <rect x="42" y="75" width="10" height="24" rx="5" fill="#0f2544" />
+        <ellipse cx="47" cy="99" rx="9.5" ry="4.8" fill="url(#goldGrad)" stroke="#081529" stroke-width="1.2" />
       </g>
       <g class="leg-b">
-        <rect x="56" y="75" width="10" height="24" rx="5" fill="#0f2544" />
-        <ellipse cx="62" cy="99" rx="9.5" ry="4.8" fill="url(#gold3D)" stroke="#081529" stroke-width="1.2" />
-        <ellipse cx="60" cy="97.5" rx="4" ry="1.5" fill="#fff7dc" opacity="0.7" />
+        <rect x="56" y="75" width="10" height="24" rx="5" fill="#081529" />
+        <ellipse cx="62" cy="99" rx="9.5" ry="4.8" fill="url(#goldGrad)" stroke="#081529" stroke-width="1.2" />
       </g>
-
-      <!-- White coat 3D torso -->
-      <path d="M31 54C31 46 75 46 75 54L80 83H26L31 54Z" fill="url(#coatGrad3D)" stroke="#081529" stroke-width="2.2" />
+      <path d="M31 54C31 46 75 46 75 54L80 83H26L31 54Z" fill="url(#coat3D)" stroke="#081529" stroke-width="2.2" />
       <path d="M47 49L53 69L59 49" stroke="#2a9d8f" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round" />
-      <!-- Gold lapel accents -->
-      <path d="M38 55L47 69" stroke="url(#gold3D)" stroke-width="2" stroke-linecap="round" />
-      <path d="M68 55L59 69" stroke="url(#gold3D)" stroke-width="2" stroke-linecap="round" />
-
-      <!-- 3D Head -->
-      <circle cx="53" cy="32" r="18" fill="url(#faceGrad3D)" stroke="#081529" stroke-width="2.2" />
-      <!-- Specular highlight on cheek -->
-      <ellipse cx="43" cy="24" rx="5" ry="2.5" transform="rotate(-25 43 24)" fill="#ffffff" opacity="0.55" />
-
-      <!-- Hair & gold/mint dentist headband -->
+      <circle cx="53" cy="32" r="18" fill="url(#face3D)" stroke="#081529" stroke-width="2.2" />
       <path d="M35 29C36 14 70 14 71 29C64 22 42 22 35 29Z" fill="#081529" />
-      <rect x="35" y="18" width="36" height="6.5" rx="3.25" fill="#e6f6f2" stroke="url(#gold3D)" stroke-width="1.6" />
-      <circle cx="53" cy="21.25" r="3.4" fill="url(#gold3D)" />
-
-      <!-- Friendly 3D face -->
+      <rect x="35" y="18" width="36" height="6.5" rx="3.25" fill="#e6f6f2" stroke="url(#goldGrad)" stroke-width="1.6" />
       <circle cx="46.5" cy="33" r="2.6" fill="#081529" />
-      <circle cx="45.6" cy="32" r="0.9" fill="#ffffff" />
       <circle cx="59.5" cy="33" r="2.6" fill="#081529" />
-      <circle cx="58.6" cy="32" r="0.9" fill="#ffffff" />
       <path d="M46.5 40.5C50 45 56 45 59.5 40.5" stroke="#081529" stroke-width="2.4" stroke-linecap="round" />
-
-      <!-- Arm + 3D Dental Mirror Instrument -->
-      <path d="M72 58L90 48" stroke="url(#faceGrad3D)" stroke-width="7" stroke-linecap="round" />
+      <path d="M72 58L90 48" stroke="url(#face3D)" stroke-width="7" stroke-linecap="round" />
       <g class="mirror-3d">
         <path d="M88 49L100 35" stroke="#94a3b8" stroke-width="4" stroke-linecap="round" />
-        <ellipse cx="103" cy="31" rx="8.5" ry="5.5" fill="url(#mirrorGlass3D)" stroke="url(#gold3D)" stroke-width="2.2" />
-        <path d="M98 30L106 28" stroke="#ffffff" stroke-width="1.8" stroke-linecap="round" opacity="0.9" />
+        <ellipse cx="103" cy="31" rx="8.5" ry="5.5" fill="url(#mirrorGrad)" stroke="url(#goldGrad)" stroke-width="2.2" />
       </g>
     </svg>
   </button>
 
   <!-- PIN MODAL (2026) -->
-<!-- ... existing code ... -->
+  <div id="pinModal" class="hidden fixed inset-0 z-50 bg-sapphire-950/60 backdrop-blur-sm flex items-center justify-center p-4">
+    <div class="w-full max-w-sm rounded-3xl bg-ivory-50 border border-champagne-400/50 p-6 space-y-4 crest-shadow text-right">
+      <div class="flex items-center justify-between">
+        <h3 class="text-base font-black text-sapphire-950">دخول الإدارة</h3>
+        <button type="button" onclick="closePinModal()" class="text-sm font-bold text-slate-500 cursor-pointer">✕</button>
+      </div>
+      <form onsubmit="handlePinLogin(event)" class="space-y-3">
+        <input id="pinInput" type="password" inputmode="numeric" placeholder="أدخل الرمز السري (2026)"
+          class="w-full rounded-xl border border-champagne-500/40 bg-white px-4 py-3 text-sm font-bold text-center" />
+        <button type="submit" class="w-full py-3 rounded-xl gold-btn text-sm font-extrabold cursor-pointer">دخول</button>
+      </form>
+    </div>
+  </div>
+
+  <!-- DENTAL TIPS MODAL -->
+  <div id="tipsModal" class="hidden fixed inset-0 z-50 bg-sapphire-950/60 backdrop-blur-sm flex items-center justify-center p-4">
+    <div class="w-full max-w-md rounded-3xl bg-ivory-50 border border-champagne-400/50 p-6 space-y-4 crest-shadow text-right">
+      <div class="flex items-center justify-between">
+        <h3 class="text-base font-black text-sapphire-950">نصائح دكتور الأسنان</h3>
+        <button type="button" onclick="closeTipsModal()" class="text-sm font-bold text-slate-500 cursor-pointer">✕</button>
+      </div>
+      <p id="tipBody" class="rounded-2xl bg-white border border-champagne-500/30 p-4 text-sm font-semibold text-sapphire-950 leading-relaxed"></p>
+      <div class="flex items-center justify-between">
+        <button type="button" onclick="prevTip()" class="px-4 py-2 rounded-xl text-xs font-extrabold border border-champagne-500/40 bg-white cursor-pointer">السابقة</button>
+        <button type="button" onclick="nextTip()" class="px-4 py-2 rounded-xl text-xs font-extrabold gold-btn cursor-pointer">النصيحة التالية</button>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    const STORAGE_KEYS = {
+      SETTINGS: 'bayt_asnan_settings_v1',
+      BOOKINGS: 'bayt_asnan_bookings_v1',
+      AUTH: 'bayt_asnan_auth_v1',
+    };
+    const STAFF_PIN = '2026';
+
+    const DEFAULT_SETTINGS = {
+      branches: {
+        salmiya: { name: 'السالمية', address: 'السالمية — قطعة 4، شارع سالم المبارك' },
+        khaitan: { name: 'خيطان', address: 'خيطان — قطعة 2، الشارع الرئيسي' },
+      },
+      doctors: [
+        { name: 'د. أحمد المنصور', specialty: 'علاج الجذور والتركيبات' },
+        { name: 'د. سارة العتيبي', specialty: 'تجميل الأسنان والفينير' },
+        { name: 'د. يوسف الدوسري', specialty: 'تقويم الأسنان وزراعتها' },
+      ],
+      slots: ['10:00 ص', '11:30 ص', '01:00 م', '04:30 م', '06:00 م', '07:30 م'],
+      webhookUrl: '',
+    };
+
+    const TIPS = [
+      'فرّش أسنانك مرتين يومياً لمدة دقيقتين بفرشاة ناعمة ومعجون يحتوي على الفلورايد.',
+      'استخدم الخيط الطبي مرة واحدة يومياً لإزالة بقايا الطعام بين الأسنان وحماية اللثة.',
+      'قلل من المشروبات الغازية والسكريات، واشرب الماء بعد القهوة أو الشاي.',
+      'راجع طبيب الأسنان كل 6 أشهر للفحص الدوري وتنظيف الجير حتى لو لم يكن هناك ألم.',
+    ];
+
+    const state = {
+      patientName: '',
+      patientPhone: '',
+      selectedBranch: 'salmiya',
+      selectedDoctor: '',
+      selectedDay: '',
+      selectedSlot: '',
+      isLoggedIn: false,
+      settings: structuredClone(DEFAULT_SETTINGS),
+      bookings: [],
+      tipIndex: 0,
+    };
+
+    function showToast(msg) {
+      const el = document.getElementById('toast');
+      el.textContent = msg;
+      el.classList.remove('hidden');
+      clearTimeout(showToast._t);
+      showToast._t = setTimeout(() => el.classList.add('hidden'), 2800);
+    }
+
+    function loadState() {
+      try {
+        const savedSettings = JSON.parse(localStorage.getItem(STORAGE_KEYS.SETTINGS) || 'null');
+        if (savedSettings && savedSettings.branches) {
+          state.settings = { ...structuredClone(DEFAULT_SETTINGS), ...savedSettings };
+        }
+        const savedBookings = JSON.parse(localStorage.getItem(STORAGE_KEYS.BOOKINGS) || '[]');
+        if (Array.isArray(savedBookings)) state.bookings = savedBookings;
+        state.isLoggedIn = localStorage.getItem(STORAGE_KEYS.AUTH) === '1';
+      } catch (e) {
+        console.error(e);
+      }
+    }
+
+    function saveBookings() {
+      localStorage.setItem(STORAGE_KEYS.BOOKINGS, JSON.stringify(state.bookings));
+    }
+
+    function saveSettings() {
+      localStorage.setItem(STORAGE_KEYS.SETTINGS, JSON.stringify(state.settings));
+    }
+
+    function getUpcomingDays() {
+      const days = [];
+      const now = new Date();
+      for (let i = 0; i < 10; i++) {
+        const d = new Date(now);
+        d.setDate(now.getDate() + i);
+        const iso = d.toISOString().slice(0, 10);
+        const label = d.toLocaleDateString('ar-KW', { weekday: 'short', month: 'short', day: 'numeric' });
+        days.push({ iso, label });
+      }
+      return days;
+    }
+
+    function goToStep(step) {
+      const s1 = document.getElementById('step-1');
+      const s2 = document.getElementById('step-2');
+      const s3 = document.getElementById('step-3');
+      const header = document.getElementById('appHeader');
+      const main = document.getElementById('appMain');
+      const runner = document.getElementById('dentistRunnerBtn');
+      const logoutBtn = document.getElementById('logoutBtn');
+
+      const isGate = step === 1;
+      const isBooking = step === 2;
+      const isStaff = step === 3;
+
+      s1.classList.toggle('hidden', !isGate);
+      s1.style.display = isGate ? 'flex' : 'none';
+
+      header.classList.toggle('hidden', isGate);
+      main.classList.toggle('hidden', isGate);
+
+      s2.classList.toggle('hidden', !isBooking);
+      s3.classList.toggle('hidden', !isStaff);
+
+      runner.classList.toggle('hidden', !isBooking);
+      logoutBtn.classList.toggle('hidden', !state.isLoggedIn || isGate);
+
+      if (isBooking) renderBookingUI();
+      if (isStaff) renderStaffUI();
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    }
+
+    function proceedFromGate(e) {
+      if (e) e.preventDefault();
+      const nameEl = document.getElementById('gateName');
+      const phoneEl = document.getElementById('gatePhone');
+      const errEl = document.getElementById('gateError');
+      const name = (nameEl.value || '').trim();
+      const phone = (phoneEl.value || '').trim();
+      const digits = phone.replace(/\D/g, '');
+
+      if (!name) {
+        errEl.textContent = 'يرجى إدخال الاسم للمتابعة.';
+        errEl.classList.remove('hidden');
+        nameEl.focus();
+        return;
+      }
+      if (digits.length < 6) {
+        errEl.textContent = 'يرجى إدخال رقم هاتف صحيح.';
+        errEl.classList.remove('hidden');
+        phoneEl.focus();
+        return;
+      }
+      errEl.classList.add('hidden');
+      state.patientName = name;
+      state.patientPhone = phone;
+      goToStep(2);
+    }
+
+    function selectBranch(branchKey) {
+      state.selectedBranch = branchKey;
+      state.selectedSlot = '';
+      renderBookingUI();
+    }
+
+    function onDoctorChange() {
+      state.selectedDoctor = document.getElementById('doctorSelect').value;
+      state.selectedSlot = '';
+      renderBookingUI();
+    }
+
+    function onDayChange() {
+      state.selectedDay = document.getElementById('daySelect').value;
+      state.selectedSlot = '';
+      renderBookingUI();
+    }
+
+    function selectSlot(slot) {
+      state.selectedSlot = slot;
+      renderBookingUI();
+    }
+
+    function renderBookingUI() {
+      const branch = state.settings.branches[state.selectedBranch] || state.settings.branches.salmiya;
+      document.getElementById('welcomePatient').textContent = `أهلاً ${state.patientName || 'ضيفنا'} — اختر تفاصيل موعدك`;
+      document.getElementById('branchAddressText').textContent = branch.address;
+
+      document.querySelectorAll('.branch-btn').forEach((btn) => {
+        const active = btn.dataset.branch === state.selectedBranch;
+        btn.className = active
+          ? 'branch-btn py-2.5 px-2 rounded-xl text-xs font-extrabold border border-champagne-500 bg-sapphire-950 text-champagne-300 cursor-pointer'
+          : 'branch-btn py-2.5 px-2 rounded-xl text-xs font-extrabold border border-slate-200 bg-ivory-50 text-sapphire-950 cursor-pointer';
+      });
+
+      const docSelect = document.getElementById('doctorSelect');
+      const docs = state.settings.doctors;
+      if (!state.selectedDoctor && docs[0]) state.selectedDoctor = docs[0].name;
+      docSelect.innerHTML = docs.map((d) => `<option value="${escapeHtml(d.name)}" ${d.name === state.selectedDoctor ? 'selected' : ''}>${escapeHtml(d.name)}</option>`).join('');
+      const activeDoc = docs.find((d) => d.name === state.selectedDoctor) || docs[0];
+      document.getElementById('doctorSpecialtyText').textContent = activeDoc ? activeDoc.specialty : '';
+
+      const days = getUpcomingDays();
+      if (!state.selectedDay && days[0]) state.selectedDay = days[0].iso;
+      const daySelect = document.getElementById('daySelect');
+      daySelect.innerHTML = days.map((d) => `<option value="${d.iso}" ${d.iso === state.selectedDay ? 'selected' : ''}>${d.label} (${d.iso})</option>`).join('');
+      document.getElementById('dayHintText').textContent = 'المواعيد المحجوزة تُستبعد تلقائياً';
+
+      const taken = new Set(
+        state.bookings
+          .filter((b) => b.branch === state.selectedBranch && b.doctor === state.selectedDoctor && b.day === state.selectedDay)
+          .map((b) => b.slot)
+      );
+
+      const slotsGrid = document.getElementById('slotsGrid');
+      slotsGrid.innerHTML = state.settings.slots.map((slot) => {
+        const isTaken = taken.has(slot);
+        const isSelected = state.selectedSlot === slot && !isTaken;
+        const cls = isTaken
+          ? 'py-2 px-2 rounded-lg text-[11px] font-bold bg-slate-100 text-slate-400 line-through cursor-not-allowed'
+          : isSelected
+          ? 'py-2 px-2 rounded-lg text-[11px] font-extrabold bg-sapphire-950 text-champagne-300 border border-champagne-400 cursor-pointer'
+          : 'py-2 px-2 rounded-lg text-[11px] font-bold bg-mint-100 text-sapphire-950 border border-mint-500/30 cursor-pointer';
+        return `<button type="button" ${isTaken ? 'disabled' : ''} onclick="selectSlot('${escapeHtml(slot)}')" class="${cls}">${escapeHtml(slot)}</button>`;
+      }).join('');
+
+      document.getElementById('bookingSummary').textContent =
+        `${branch.name} • ${state.selectedDoctor || '-'} • ${state.selectedDay || '-'} • ${state.selectedSlot || 'لم تُختر ساعة'}`;
+    }
+
+    async function confirmBooking() {
+      if (!state.patientName || !state.patientPhone) {
+        goToStep(1);
+        return;
+      }
+      if (!state.selectedSlot) {
+        showToast('يرجى اختيار ساعة متاحة أولاً.');
+        return;
+      }
+      const conflict = state.bookings.some(
+        (b) => b.branch === state.selectedBranch && b.doctor === state.selectedDoctor && b.day === state.selectedDay && b.slot === state.selectedSlot
+      );
+      if (conflict) {
+        showToast('هذا الموعد تم حجزه للتو، اختر ساعة أخرى.');
+        renderBookingUI();
+        return;
+      }
+
+      const branchObj = state.settings.branches[state.selectedBranch];
+      const booking = {
+        id: 'BK-' + Date.now().toString(36).toUpperCase(),
+        name: state.patientName,
+        phone: state.patientPhone,
+        branch: state.selectedBranch,
+        branchName: branchObj ? branchObj.name : state.selectedBranch,
+        doctor: state.selectedDoctor,
+        day: state.selectedDay,
+        slot: state.selectedSlot,
+        createdAt: new Date().toISOString(),
+      };
+
+      state.bookings.push(booking);
+      saveBookings();
+      state.selectedSlot = '';
+      renderBookingUI();
+
+      const receipt = document.getElementById('receiptCard');
+      receipt.classList.remove('hidden');
+      document.getElementById('receiptDetails').textContent =
+        `رقم الحجز: ${booking.id} | المراجع: ${booking.name} (${booking.phone}) | الفرع: ${booking.branchName} | الدكتور: ${booking.doctor} | الموعد: ${booking.day} الساعة ${booking.slot}`;
+      showToast('تم حفظ موعدك بنجاح.');
+
+      if (state.settings.webhookUrl) {
+        try {
+          await fetch(state.settings.webhookUrl, {
+            method: 'POST',
+            mode: 'no-cors',
+            headers: { 'Content-Type': 'application/json' },
+            body: JSON.stringify(booking),
+          });
+        } catch (err) {
+          console.warn('Webhook sync failed:', err);
+        }
+      }
+    }
+
+    function openPinModal() {
+      if (state.isLoggedIn) {
+        goToStep(3);
+        return;
+      }
+      document.getElementById('pinInput').value = '';
+      document.getElementById('pinModal').classList.remove('hidden');
+    }
+
+    function closePinModal() {
+      document.getElementById('pinModal').classList.add('hidden');
+    }
+
+    function handlePinLogin(e) {
+      e.preventDefault();
+      const val = document.getElementById('pinInput').value.trim();
+      if (val !== STAFF_PIN) {
+        showToast('الرمز السري غير صحيح (الافتراضي: 2026).');
+        return;
+      }
+      state.isLoggedIn = true;
+      localStorage.setItem(STORAGE_KEYS.AUTH, '1');
+      closePinModal();
+      goToStep(3);
+      showToast('تم تسجيل الدخول إلى لوحة الإدارة.');
+    }
+
+    function logoutStaff() {
+      state.isLoggedIn = false;
+      localStorage.removeItem(STORAGE_KEYS.AUTH);
+      goToStep(2);
+      showToast('تم تسجيل الخروج.');
+    }
+
+    function renderStaffUI() {
+      document.getElementById('cfgSalmiyaAddr').value = state.settings.branches.salmiya.address;
+      document.getElementById('cfgKhaitanAddr').value = state.settings.branches.khaitan.address;
+      document.getElementById('cfgDoctors').value = state.settings.doctors.map((d) => `${d.name} | ${d.specialty}`).join('\n');
+      document.getElementById('cfgSlots').value = state.settings.slots.join(', ');
+      document.getElementById('cfgWebhook').value = state.settings.webhookUrl || '';
+
+      document.getElementById('bookingsCount').textContent = state.bookings.length;
+      const tbody = document.getElementById('bookingsTbody');
+      if (!state.bookings.length) {
+        tbody.innerHTML = '<tr><td colspan="8" class="py-8 text-center text-slate-500 font-semibold">لا توجد مواعيد مسجلة بعد.</td></tr>';
+        return;
+      }
+      tbody.innerHTML = state.bookings.map((b, i) => `
+        <tr>
+          <td class="py-3 px-4 font-bold">${i + 1}</td>
+          <td class="py-3 px-4 font-extrabold text-sapphire-950">${escapeHtml(b.name)}</td>
+          <td class="py-3 px-4 font-semibold" dir="ltr">${escapeHtml(b.phone)}</td>
+          <td class="py-3 px-4">${escapeHtml(b.branchName || b.branch)}</td>
+          <td class="py-3 px-4">${escapeHtml(b.doctor)}</td>
+          <td class="py-3 px-4">${escapeHtml(b.day)}</td>
+          <td class="py-3 px-4 font-bold text-champagne-600">${escapeHtml(b.slot)}</td>
+          <td class="py-3 px-4 no-print">
+            <button type="button" onclick="deleteBooking('${escapeHtml(b.id)}')" class="px-2.5 py-1 rounded-lg bg-rose-50 text-rose-700 text-xs font-bold cursor-pointer">حذف</button>
+          </td>
+        </tr>
+      `).join('');
+    }
+
+    function saveSettingsFromUI() {
+      state.settings.branches.salmiya.address = document.getElementById('cfgSalmiyaAddr').value.trim() || DEFAULT_SETTINGS.branches.salmiya.address;
+      state.settings.branches.khaitan.address = document.getElementById('cfgKhaitanAddr').value.trim() || DEFAULT_SETTINGS.branches.khaitan.address;
+
+      const docLines = document.getElementById('cfgDoctors').value.split('\n').map((l) => l.trim()).filter(Boolean);
+      if (docLines.length) {
+        state.settings.doctors = docLines.map((line) => {
+          const [name, specialty] = line.split('|').map((s) => (s || '').trim());
+          return { name: name || 'طبيب أسنان', specialty: specialty || 'طب الأسنان العام' };
+        });
+        state.selectedDoctor = state.settings.doctors[0].name;
+      }
+
+      const slotList = document.getElementById('cfgSlots').value.split(',').map((s) => s.trim()).filter(Boolean);
+      if (slotList.length) state.settings.slots = slotList;
+
+      state.settings.webhookUrl = document.getElementById('cfgWebhook').value.trim();
+      saveSettings();
+      showToast('تم حفظ إعدادات العيادة.');
+    }
+
+    function deleteBooking(id) {
+      state.bookings = state.bookings.filter((b) => b.id !== id);
+      saveBookings();
+      renderStaffUI();
+      showToast('تم حذف الموعد.');
+    }
+
+    function exportCSV() {
+      const headers = ['الترتيب', 'الاسم', 'الرقم', 'الفرع', 'الدكتور', 'اليوم', 'الساعة'];
+      const rows = state.bookings.map((b, i) => [i + 1, b.name, b.phone, b.branchName || b.branch, b.doctor, b.day, b.slot]);
+      const csv = '\uFEFF' + [headers, ...rows].map((r) => r.map((v) => `"${String(v).replace(/"/g, '""')}"`).join(',')).join('\n');
+      const blob = new Blob([csv], { type: 'text/csv;charset=utf-8;' });
+      const url = URL.createObjectURL(blob);
+      const a = document.createElement('a');
+      a.href = url;
+      a.download = 'bayt-al-asnan-bookings.csv';
+      a.click();
+      URL.revokeObjectURL(url);
+    }
+
+    function exportJSON() {
+      const data = JSON.stringify({ settings: state.settings, bookings: state.bookings }, null, 2);
+      const blob = new Blob([data], { type: 'application/json' });
+      const url = URL.createObjectURL(blob);
+      const a = document.createElement('a');
+      a.href = url;
+      a.download = 'bayt-al-asnan-backup.json';
+      a.click();
+      URL.revokeObjectURL(url);
+    }
+
+    function importJSON(e) {
+      const file = e.target.files && e.target.files[0];
+      if (!file) return;
+      const reader = new FileReader();
+      reader.onload = () => {
+        try {
+          const parsed = JSON.parse(String(reader.result || '{}'));
+          if (parsed.settings) {
+            state.settings = { ...structuredClone(DEFAULT_SETTINGS), ...parsed.settings };
+            saveSettings();
+          }
+          if (Array.isArray(parsed.bookings)) {
+            state.bookings = parsed.bookings;
+            saveBookings();
+          }
+          renderStaffUI();
+          showToast('تم استيراد النسخة الاحتياطية.');
+        } catch {
+          showToast('ملف JSON غير صالح.');
+        }
+      };
+      reader.readAsText(file);
+    }
+
+    function openTipsModal() {
+      document.getElementById('tipBody').textContent = TIPS[state.tipIndex];
+      document.getElementById('tipsModal').classList.remove('hidden');
+    }
+    function closeTipsModal() {
+      document.getElementById('tipsModal').classList.add('hidden');
+    }
+    function nextTip() {
+      state.tipIndex = (state.tipIndex + 1) % TIPS.length;
+      document.getElementById('tipBody').textContent = TIPS[state.tipIndex];
+    }
+    function prevTip() {
+      state.tipIndex = (state.tipIndex - 1 + TIPS.length) % TIPS.length;
+      document.getElementById('tipBody').textContent = TIPS[state.tipIndex];
+    }
+
+    function escapeHtml(str) {
+      return String(str || '').replace(/[&<>"']/g, (m) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[m]));
+    }
+
+    document.getElementById('gateForm').addEventListener('submit', proceedFromGate);
+    window.addEventListener('DOMContentLoaded', () => {
+      loadState();
+      goToStep(1);
+    });
+  </script>
+</body>
+</html>
